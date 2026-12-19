@@ -457,7 +457,7 @@ function simpleHash(s){
  return (h>>>0).toString(16).padStart(8,"0");
 }
 // Chỉ lưu giá trị băm, không đặt mật mã dạng chữ rõ trong phần giao diện.
-const codeHashes=["b299d5d4","6d70c3ba","20feda1b","21309eec","aad79dfc"];
+const codeHashes=["cfd5a7b2","ec7cb3e9","3413311f","cf51a5e3","c1faf2b3"];
 function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function renderStationCards(){
@@ -678,6 +678,19 @@ document.querySelectorAll("#navLinks a").forEach(a=>a.addEventListener("click",(
 document.getElementById("closeLightbox").addEventListener("click",()=>document.getElementById("lightbox").classList.remove("show"));
 document.getElementById("lightbox").addEventListener("click",e=>{if(e.target.id==="lightbox")e.currentTarget.classList.remove("show")});
 document.getElementById("heroArt").style.backgroundImage="url("+CONFIG.images[0].src+")";renderStationCards();renderGallery();renderVideos();renderPassport();updateReward();setupPostcard();setupSurvey();setupMap();setupExtras();
+// Quét QR tại trạm: ?tram=N&ma=MATMA -> tự điền và mở khóa trạm
+(function(){
+ try{
+  const q=new URLSearchParams(location.search),id=Number(q.get("tram")),code=q.get("ma");
+  if(!(id>=1&&id<=5))return;
+  history.replaceState(null,"",location.pathname+"#station-"+id);
+  setTimeout(()=>{
+   const card=document.getElementById("station-"+id);
+   if(code&&!state.unlocked.includes(id)){document.getElementById("code-"+id).value=code;unlockStation(id)}
+   else if(card)card.scrollIntoView({behavior:"smooth",block:"start"});
+  },300);
+ }catch(e){}
+})();
 </script>
 </body>
 </html>
