@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#8b4513">
+<meta name="theme-color" content="#1f6f4a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
 <title>Giao Ninh Living Trail – Chạm vào ký ức biển và làng quê</title>
 <style>
 :root{
-  --sea:#8b4513;--sea2:#b8742e;--deep:#6b3410;--foam:#f6eddc;
-  --sand:#d4a73a;--sand2:#fff6e0;--ink:#3e3e3e;--muted:#7a6a5a;
-  --white:#fff;--line:#ecdfc8;--good:#2f7d4f;--bad:#b23b2e;
-  --shadow:0 10px 28px rgba(92,45,12,.10);--radius:16px;
-  --brown:#8b4513;--brown-d:#5c2d0c;--gold:#d4a73a;--gold-l:#f6e7c1;--cream:#f9f7f2;--seaacc:#0b7285;
+  --sea:#1f6f4a;--sea2:#3f9a6a;--deep:#185c3d;--foam:#e6f3ea;
+  --sand:#d4a73a;--sand2:#fff6e0;--ink:#2f3b35;--muted:#5d7468;
+  --white:#fff;--line:#d9e9de;--good:#2f7d4f;--bad:#b23b2e;
+  --shadow:0 10px 28px rgba(19,74,50,.10);--radius:16px;
+  --brown:#1f6f4a;--brown-d:#134a32;--gold:#d4a73a;--gold-l:#f6e7c1;--cream:#f4f8f2;--seaacc:#0b7285;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -194,15 +194,15 @@ h1,h2,h3,.serif{font-family:Merriweather,Georgia,"Times New Roman",serif}
 .sidebar{position:fixed;left:0;top:0;bottom:0;width:290px;background:#fff;box-shadow:0 8px 16px rgba(0,0,0,.08);overflow-y:auto;padding:24px 16px 28px;z-index:70;transition:transform .25s}
 .side-brand{display:flex;align-items:center;justify-content:center;gap:10px}
 .couplet{background:var(--sand2);border:1px solid #f0dcae;border-radius:8px;padding:8px 5px;width:52px;text-align:center;font-family:Merriweather,Georgia,serif;font-weight:900;font-size:11px;line-height:1.45;color:var(--brown);text-transform:uppercase}
-.emblem{width:112px;height:112px;border-radius:50%;border:3px solid var(--gold);padding:4px;background:#fff;flex:none;display:block;box-shadow:0 6px 16px #8b451322}
+.emblem{width:112px;height:112px;border-radius:50%;border:3px solid var(--gold);padding:4px;background:#fff;flex:none;display:block;box-shadow:0 6px 16px #1f6f4a22}
 .emblem svg{width:100%;height:100%;display:block}
 .sidebar a.emblem{display:block;padding:4px;border-radius:50%;gap:0}.sidebar a.emblem:hover{background:#fff}
 .side-title{text-align:center;margin:14px 0 16px;font-family:Merriweather,Georgia,serif;font-weight:900;color:var(--brown);font-size:15px;letter-spacing:.3px}
 .side-title small{display:block;font-family:Inter,sans-serif;font-weight:700;font-size:10.5px;letter-spacing:1.6px;color:var(--muted);margin-top:3px}
-.sidebar a{display:flex;align-items:center;gap:13px;padding:11px 16px;border-radius:12px;color:#3e3e3e;font-size:14.5px;line-height:1.35;text-transform:uppercase;transition:background .2s,color .2s}
+.sidebar a{display:flex;align-items:center;gap:13px;padding:11px 16px;border-radius:12px;color:#2f3b35;font-size:14.5px;line-height:1.35;text-transform:uppercase;transition:background .2s,color .2s}
 .sidebar a i{width:18px;text-align:center;color:var(--brown);flex:none}
 .sidebar a:hover{background:var(--foam)}
-.sidebar a.active{background:var(--brown);color:#fff;box-shadow:0 4px 12px rgba(139,69,19,.3)}
+.sidebar a.active{background:var(--brown);color:#fff;box-shadow:0 4px 12px rgba(31,111,74,.3)}
 .sidebar a.active i{color:var(--gold-l)}
 .sidebar a.nav-main{font-weight:700;margin-bottom:6px}
 .nav-label{font-size:13px;letter-spacing:1.4px;color:#6b6b6b;padding:16px 16px 8px;margin:4px 0 6px;border-bottom:1px solid #eee}
@@ -217,24 +217,24 @@ h1,h2,h3,.serif{font-family:Merriweather,Georgia,"Times New Roman",serif}
 h2{color:var(--brown);letter-spacing:-.2px;font-size:clamp(24px,2.6vw,32px)}
 .section-head h2:after,.sec-title h2:after{content:"";display:block;width:60px;height:3px;background:var(--brown);border-radius:2px;margin-top:12px}
 .sec-title{margin:40px 0 22px}.sec-title h2{margin:0}
-.card{border-radius:16px;border:1px solid #f0e6d4;box-shadow:0 6px 18px rgba(92,45,12,.07)}
+.card{border-radius:16px;border:1px solid #dcebe0;box-shadow:0 6px 18px rgba(19,74,50,.07)}
 .card h3{font-family:Merriweather,Georgia,serif;color:var(--brown)}
 .pill{background:var(--foam);color:var(--brown)}
 .btn-primary{background:var(--gold);color:#4a2f06}
 .btn-dark{background:var(--brown);color:#fff}
-.btn-outline{color:var(--brown);border-color:#dcc49a}
+.btn-outline{color:var(--brown);border-color:#b6d6c1}
 .badge{position:absolute;top:12px;right:12px;background:#fff;color:var(--brown);font-weight:800;font-size:11.5px;letter-spacing:.6px;border-radius:99px;padding:5px 11px;box-shadow:0 2px 8px #0002;z-index:2;text-transform:uppercase}
 .badge.gold{background:var(--gold);color:#fff}
 /* trình phát nổi bật + dải clip */
 .feature{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.13);border-bottom:4px solid var(--gold)}
-.yt-frame{background:#1f140b}
+.yt-frame{background:#0c2419}
 .feature .yt-frame{background:#111}
 .feature-title{padding:15px 24px;font-family:Merriweather,Georgia,serif;font-weight:900;font-size:20px;color:var(--brown)}
 .clip-steps{position:relative;display:grid;grid-template-columns:repeat(var(--n,7),1fr);margin:30px 0 0;padding-top:4px}
-.clip-steps:before{content:"";position:absolute;left:7%;right:7%;top:12px;height:3px;background:#e7e0d2;border-radius:2px}
+.clip-steps:before{content:"";position:absolute;left:7%;right:7%;top:12px;height:3px;background:#d5e6da;border-radius:2px}
 .clip-steps{align-items:start}
-.clip{align-self:start;border:0;background:none;cursor:pointer;text-align:center;padding:0 4px;position:relative;color:#3e3e3e;font-size:13.5px;line-height:1.35}
-.clip .dot{width:19px;height:19px;border-radius:50%;background:#fff;border:3px solid #cfc6b4;margin:0 auto 10px;position:relative;z-index:1;transition:.2s}
+.clip{align-self:start;border:0;background:none;cursor:pointer;text-align:center;padding:0 4px;position:relative;color:#2f3b35;font-size:13.5px;line-height:1.35}
+.clip .dot{width:19px;height:19px;border-radius:50%;background:#fff;border:3px solid #b9d3c2;margin:0 auto 10px;position:relative;z-index:1;transition:.2s}
 .clip small{display:block;color:var(--gold);font-weight:800;font-size:11.5px;letter-spacing:.8px;margin-bottom:2px}
 .clip.active .dot{background:var(--brown);border-color:var(--gold);box-shadow:0 0 0 4px #d4a73a33}
 .clip.active span{font-weight:800;color:var(--brown)}
@@ -245,51 +245,51 @@ h2{color:var(--brown);letter-spacing:-.2px;font-size:clamp(24px,2.6vw,32px)}
 .intro-body{padding:28px 30px}
 .intro-body h3{font-size:24px;margin:0 0 10px;line-height:1.3}
 .intro-body h3 span{color:var(--gold)}
-.intro-body p{color:#5a5047;margin:0 0 12px}
+.intro-body p{color:#45574d;margin:0 0 12px}
 .mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
 .mini-stats div{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .mini-stats b{display:block;font-family:Merriweather,Georgia,serif;font-size:22px;color:var(--brown)}
 .mini-stats span{font-size:12px;color:var(--muted)}
 .quick{padding:0;overflow:hidden;display:block;transition:transform .2s,box-shadow .2s}
-.quick:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(92,45,12,.14)}
+.quick:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(19,74,50,.14)}
 .quick .qimg{height:180px;background-size:cover;background-position:center;position:relative}
-.quick .qbody{padding:16px 18px;font-weight:700;color:#2f2a25}
+.quick .qbody{padding:16px 18px;font-weight:700;color:#21302a}
 .quick .qbody small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:3px}
 .station-card .photo{position:relative;height:190px}
 .station-video{margin-top:4px;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line)}
 .media-card{position:relative}
 .media-info h3{font-family:Merriweather,Georgia,serif;color:var(--brown)}
 .media-info .tag{display:inline-block;font-size:11px;font-weight:800;color:var(--gold);letter-spacing:1px;margin-bottom:3px}
-.yt-wait{background:linear-gradient(135deg,#6b3410,#3b1c07);color:#f6e7c1}
-.passport{background:linear-gradient(135deg,#5c2d0c,#8b4513 60%,#a8642a);border-bottom:4px solid var(--gold)}
+.yt-wait{background:linear-gradient(135deg,#185c3d,#0e3524);color:#f6e7c1}
+.passport{background:linear-gradient(135deg,#134a32,#1f6f4a 60%,#2f8a5c);border-bottom:4px solid var(--gold)}
 .stamp.done{background:#fff6e0}
 .message{border-color:#f0dcae}
 .notice{border-left-color:var(--gold)}
-.access-box{background:var(--foam);border-color:#eedcbc}
-.option:hover{background:#fffaf0}
-.modal{background:#2b1505e0}
+.access-box{background:var(--foam);border-color:#cbe3d3}
+.option:hover{background:#f3faf5}
+.modal{background:#0b2a1de0}
 .toast{background:var(--brown-d)}
 .map-frame{border:4px solid #fff;box-shadow:var(--shadow)}
 .star.selected{background:#fff0c8;color:#c98a12}
-.gallery-item span{background:linear-gradient(transparent,#3b1c07d0)}
+.gallery-item span{background:linear-gradient(transparent,#0e3524d0)}
 .gallery-item{border-radius:16px}
 /* chân trang */
-.site-footer{background:#5c2d0c;border-top:4px solid var(--gold);color:#f1e3cc;padding:36px 0 22px}
+.site-footer{background:#134a32;border-top:4px solid var(--gold);color:#dcefe3;padding:36px 0 22px}
 .foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px}
 .foot-brand{display:flex;gap:14px;align-items:center}
 .foot-brand .emblem{width:62px;height:62px;border-width:2px;padding:2px}
 .site-footer h3{font-family:Merriweather,Georgia,serif;color:#fff;margin:0 0 4px;font-size:19px}
 .site-footer h4{font-family:Merriweather,Georgia,serif;color:var(--gold);margin:0 0 10px;font-size:17px}
-.site-footer p{margin:0 0 5px;font-size:13.5px;color:#e4d3b8}
-.site-footer a{display:block;font-size:13.5px;color:#f1e3cc;margin:0 0 7px}.site-footer a:hover{color:var(--gold)}
-.foot-copy{border-top:1px solid #ffffff22;margin-top:24px;padding-top:14px;font-size:12.5px;color:#cdb898;text-align:center}
+.site-footer p{margin:0 0 5px;font-size:13.5px;color:#c9e2d2}
+.site-footer a{display:block;font-size:13.5px;color:#dcefe3;margin:0 0 7px}.site-footer a:hover{color:var(--gold)}
+.foot-copy{border-top:1px solid #ffffff22;margin-top:24px;padding-top:14px;font-size:12.5px;color:#a9cbb6;text-align:center}
 /* thanh trên cho điện thoại */
 .mobilebar{display:none}
 .scrim{display:none}
 @media(max-width:900px){
  .sidebar{transform:translateX(-102%);box-shadow:0 0 40px #0004}
  .sidebar.open{transform:none}
- .scrim{position:fixed;inset:0;background:#2b150566;z-index:65}
+ .scrim{position:fixed;inset:0;background:#0b2a1d66;z-index:65}
  .sidebar.open~.scrim{display:block}
  .content{margin-left:0}
  .mobilebar{display:flex;position:sticky;top:0;z-index:60;align-items:center;gap:12px;background:#fffdf8f2;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:9px 14px}
@@ -315,7 +315,7 @@ h2{color:var(--brown);letter-spacing:-.2px;font-size:clamp(24px,2.6vw,32px)}
 </head>
 <body>
 <aside class="sidebar" id="navLinks" aria-label="Menu chính">
- <div class="side-brand"><span class="couplet">Nơi<br>biển<br>gọi<br>bình<br>yên</span><a class="emblem" href="#home" aria-label="Trang chủ Giao Ninh Living Trail"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><clipPath id="ec"><circle cx="60" cy="60" r="50"/></clipPath><linearGradient id="esky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeed3"/><stop offset="1" stop-color="#f3d9a6"/></linearGradient></defs><circle cx="60" cy="60" r="57" fill="#8b4513"/><circle cx="60" cy="60" r="53" fill="none" stroke="#d4a73a" stroke-width="1.6" stroke-dasharray="2 3"/><g clip-path="url(#ec)"><rect width="120" height="120" fill="url(#esky)"/><circle cx="60" cy="58" r="18" fill="#f2c66d"/><g stroke="#e6b552" stroke-width="2" stroke-linecap="round"><path d="M60 30v-7M40 38l-5-5M80 38l5-5M33 56h-7M87 56h7"/></g><path d="M51 92l4-44h10l4 44z" fill="#fff" stroke="#6b3410" stroke-width="2"/><path d="M53.2 70h13.6M52.4 80h15.2M54 60h12" stroke="#b23b2e" stroke-width="5"/><rect x="53" y="40" width="14" height="9" rx="1.5" fill="#6b3410"/><path d="M50 40h20l-10-7z" fill="#8b4513"/><path d="M0 86c12-6 22-6 32 0s22 6 32 0 22-6 32 0 18 6 24 2v36H0z" fill="#0b7285"/><path d="M0 96c12-6 22-6 32 0s22 6 32 0 22-6 32 0 18 6 24 2v26H0z" fill="#d4a73a" opacity=".9"/><path d="M0 104c12-5 22-5 32 0s22 5 32 0 22-5 32 0 18 5 24 2v18H0z" fill="#8b4513"/></g></svg></a><span class="couplet">Chạm<br>ký<br>ức<br>làng<br>quê</span></div>
+ <div class="side-brand"><span class="couplet">Nơi<br>biển<br>gọi<br>bình<br>yên</span><a class="emblem" href="#home" aria-label="Trang chủ Giao Ninh Living Trail"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><clipPath id="ec"><circle cx="60" cy="60" r="50"/></clipPath><linearGradient id="esky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeed3"/><stop offset="1" stop-color="#f3d9a6"/></linearGradient></defs><circle cx="60" cy="60" r="57" fill="#1f6f4a"/><circle cx="60" cy="60" r="53" fill="none" stroke="#d4a73a" stroke-width="1.6" stroke-dasharray="2 3"/><g clip-path="url(#ec)"><rect width="120" height="120" fill="url(#esky)"/><circle cx="60" cy="58" r="18" fill="#f2c66d"/><g stroke="#e6b552" stroke-width="2" stroke-linecap="round"><path d="M60 30v-7M40 38l-5-5M80 38l5-5M33 56h-7M87 56h7"/></g><path d="M51 92l4-44h10l4 44z" fill="#fff" stroke="#185c3d" stroke-width="2"/><path d="M53.2 70h13.6M52.4 80h15.2M54 60h12" stroke="#b23b2e" stroke-width="5"/><rect x="53" y="40" width="14" height="9" rx="1.5" fill="#185c3d"/><path d="M50 40h20l-10-7z" fill="#1f6f4a"/><path d="M0 86c12-6 22-6 32 0s22 6 32 0 22-6 32 0 18 6 24 2v36H0z" fill="#0b7285"/><path d="M0 96c12-6 22-6 32 0s22 6 32 0 22-6 32 0 18 6 24 2v26H0z" fill="#d4a73a" opacity=".9"/><path d="M0 104c12-5 22-5 32 0s22 5 32 0 22-5 32 0 18 5 24 2v18H0z" fill="#1f6f4a"/></g></svg></a><span class="couplet">Chạm<br>ký<br>ức<br>làng<br>quê</span></div>
  <div class="side-title">Giao Ninh Living Trail<small>TRƯỜNG THCS GIAO NINH</small></div>
  <a class="nav-main" href="#home" data-view="home"><i class="fa-solid fa-book-open"></i>Lời mở đầu</a>
  <div class="nav-label">NỘI DUNG CHÍNH</div>
@@ -331,7 +331,7 @@ h2{color:var(--brown);letter-spacing:-.2px;font-size:clamp(24px,2.6vw,32px)}
 </aside>
 <div class="scrim" id="scrim"></div>
 <div class="content">
-<div class="mobilebar"><a class="emblem" href="#home" aria-label="Trang chủ"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><clipPath id="ec"><circle cx="60" cy="60" r="50"/></clipPath><linearGradient id="esky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeed3"/><stop offset="1" stop-color="#f3d9a6"/></linearGradient></defs><circle cx="60" cy="60" r="57" fill="#8b4513"/><circle cx="60" cy="60" r="53" fill="none" stroke="#d4a73a" stroke-width="1.6" stroke-dasharray="2 3"/><g clip-path="url(#ec)"><rect width="120" height="120" fill="url(#esky)"/><circle cx="60" cy="58" r="18" fill="#f2c66d"/><g stroke="#e6b552" stroke-width="2" stroke-linecap="round"><path d="M60 30v-7M40 38l-5-5M80 38l5-5M33 56h-7M87 56h7"/></g><path d="M51 92l4-44h10l4 44z" fill="#fff" stroke="#6b3410" stroke-width="2"/><path d="M53.2 70h13.6M52.4 80h15.2M54 60h12" stroke="#b23b2e" stroke-width="5"/><rect x="53" y="40" width="14" height="9" rx="1.5" fill="#6b3410"/><path d="M50 40h20l-10-7z" fill="#8b4513"/><path d="M0 86c12-6 22-6 32 0s22 6 32 0 22-6 32 0 18 6 24 2v36H0z" fill="#0b7285"/><path d="M0 96c12-6 22-6 32 0s22 6 32 0 22-6 32 0 18 6 24 2v26H0z" fill="#d4a73a" opacity=".9"/><path d="M0 104c12-5 22-5 32 0s22 5 32 0 22-5 32 0 18 5 24 2v18H0z" fill="#8b4513"/></g></svg></a><b>Giao Ninh Living Trail<small>TRƯỜNG THCS GIAO NINH</small></b><button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button></div>
+<div class="mobilebar"><a class="emblem" href="#home" aria-label="Trang chủ"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><clipPath id="ec"><circle cx="60" cy="60" r="50"/></clipPath><linearGradient id="esky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeed3"/><stop offset="1" stop-color="#f3d9a6"/></linearGradient></defs><circle cx="60" cy="60" r="57" fill="#1f6f4a"/><circle cx="60" cy="60" r="53" fill="none" stroke="#d4a73a" stroke-width="1.6" stroke-dasharray="2 3"/><g clip-path="url(#ec)"><rect width="120" height="120" fill="url(#esky)"/><circle cx="60" cy="58" r="18" fill="#f2c66d"/><g stroke="#e6b552" stroke-width="2" stroke-linecap="round"><path d="M60 30v-7M40 38l-5-5M80 38l5-5M33 56h-7M87 56h7"/></g><path d="M51 92l4-44h10l4 44z" fill="#fff" stroke="#185c3d" stroke-width="2"/><path d="M53.2 70h13.6M52.4 80h15.2M54 60h12" stroke="#b23b2e" stroke-width="5"/><rect x="53" y="40" width="14" height="9" rx="1.5" fill="#185c3d"/><path d="M50 40h20l-10-7z" fill="#1f6f4a"/><path d="M0 86c12-6 22-6 32 0s22 6 32 0 22-6 32 0 18 6 24 2v36H0z" fill="#0b7285"/><path d="M0 96c12-6 22-6 32 0s22 6 32 0 22-6 32 0 18 6 24 2v26H0z" fill="#d4a73a" opacity=".9"/><path d="M0 104c12-5 22-5 32 0s22 5 32 0 22-5 32 0 18 5 24 2v18H0z" fill="#1f6f4a"/></g></svg></a><b>Giao Ninh Living Trail<small>TRƯỜNG THCS GIAO NINH</small></b><button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button></div>
 <main>
 <section class="view" id="home">
  <div class="container">
@@ -477,7 +477,7 @@ h2{color:var(--brown);letter-spacing:-.2px;font-size:clamp(24px,2.6vw,32px)}
 </main>
 <footer class="site-footer">
  <div class="container foot-grid">
-  <div><div class="foot-brand"><span class="emblem"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><clipPath id="ec"><circle cx="60" cy="60" r="50"/></clipPath><linearGradient id="esky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeed3"/><stop offset="1" stop-color="#f3d9a6"/></linearGradient></defs><circle cx="60" cy="60" r="57" fill="#8b4513"/><circle cx="60" cy="60" r="53" fill="none" stroke="#d4a73a" stroke-width="1.6" stroke-dasharray="2 3"/><g clip-path="url(#ec)"><rect width="120" height="120" fill="url(#esky)"/><circle cx="60" cy="58" r="18" fill="#f2c66d"/><g stroke="#e6b552" stroke-width="2" stroke-linecap="round"><path d="M60 30v-7M40 38l-5-5M80 38l5-5M33 56h-7M87 56h7"/></g><path d="M51 92l4-44h10l4 44z" fill="#fff" stroke="#6b3410" stroke-width="2"/><path d="M53.2 70h13.6M52.4 80h15.2M54 60h12" stroke="#b23b2e" stroke-width="5"/><rect x="53" y="40" width="14" height="9" rx="1.5" fill="#6b3410"/><path d="M50 40h20l-10-7z" fill="#8b4513"/><path d="M0 86c12-6 22-6 32 0s22 6 32 0 22-6 32 0 18 6 24 2v36H0z" fill="#0b7285"/><path d="M0 96c12-6 22-6 32 0s22 6 32 0 22-6 32 0 18 6 24 2v26H0z" fill="#d4a73a" opacity=".9"/><path d="M0 104c12-5 22-5 32 0s22 5 32 0 22-5 32 0 18 5 24 2v18H0z" fill="#8b4513"/></g></svg></span><div><h3>Giao Ninh Living Trail</h3><p>Chạm vào ký ức biển và làng quê</p></div></div><p style="margin-top:12px">Giao Ninh – Nơi biển gọi bình yên. Điểm đến xanh, an toàn, chất lượng và thân thiện.</p></div>
+  <div><div class="foot-brand"><span class="emblem"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><clipPath id="ec"><circle cx="60" cy="60" r="50"/></clipPath><linearGradient id="esky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeed3"/><stop offset="1" stop-color="#f3d9a6"/></linearGradient></defs><circle cx="60" cy="60" r="57" fill="#1f6f4a"/><circle cx="60" cy="60" r="53" fill="none" stroke="#d4a73a" stroke-width="1.6" stroke-dasharray="2 3"/><g clip-path="url(#ec)"><rect width="120" height="120" fill="url(#esky)"/><circle cx="60" cy="58" r="18" fill="#f2c66d"/><g stroke="#e6b552" stroke-width="2" stroke-linecap="round"><path d="M60 30v-7M40 38l-5-5M80 38l5-5M33 56h-7M87 56h7"/></g><path d="M51 92l4-44h10l4 44z" fill="#fff" stroke="#185c3d" stroke-width="2"/><path d="M53.2 70h13.6M52.4 80h15.2M54 60h12" stroke="#b23b2e" stroke-width="5"/><rect x="53" y="40" width="14" height="9" rx="1.5" fill="#185c3d"/><path d="M50 40h20l-10-7z" fill="#1f6f4a"/><path d="M0 86c12-6 22-6 32 0s22 6 32 0 22-6 32 0 18 6 24 2v36H0z" fill="#0b7285"/><path d="M0 96c12-6 22-6 32 0s22 6 32 0 22-6 32 0 18 6 24 2v26H0z" fill="#d4a73a" opacity=".9"/><path d="M0 104c12-5 22-5 32 0s22 5 32 0 22-5 32 0 18 5 24 2v18H0z" fill="#1f6f4a"/></g></svg></span><div><h3>Giao Ninh Living Trail</h3><p>Chạm vào ký ức biển và làng quê</p></div></div><p style="margin-top:12px">Giao Ninh – Nơi biển gọi bình yên. Điểm đến xanh, an toàn, chất lượng và thân thiện.</p></div>
   <div><h4>Khám phá</h4><a href="#map">Bản đồ hành trình</a><a href="#stations">5 trạm trải nghiệm</a><a href="#passport">Hộ chiếu số</a><a href="#videos">Thư viện video</a></div>
   <div><h4>Thông tin</h4><p>Dự án du lịch học đường</p><p>Trường THCS Giao Ninh · Ninh Bình</p><a href="#survey">Gửi cảm nhận</a><a href="#ocop">Ưu đãi & OCOP</a></div>
  </div>
