@@ -370,7 +370,7 @@ h2{color:var(--brown);letter-spacing:-.2px;font-size:clamp(24px,2.6vw,32px)}
     <iframe class="map-frame hidden" id="myMap" referrerpolicy="no-referrer-when-downgrade" title="Bản đồ hành trình Giao Ninh" loading="lazy" allowfullscreen></iframe>
    </div>
    <div class="grid" style="gap:12px">
-    <div class="card" id="mapcard-1"><span class="pill">01 · Biển cả</span><h3>Trạm 1: Bãi biển và Cảng cá Giao Ninh</h3><p class="small-muted">Nhịp thở trùng khơi – nơi những chuyến thuyền mủng mang hải sản tươi rói cập bến.</p><div class="map-actions"><button type="button" class="btn btn-dark btn-small" onclick="showOnMap(1)">📍 Xem trên bản đồ</button><a class="btn btn-outline btn-small" href="https://www.google.com/maps/dir/?api=1&destination=Bai+bien+Giao+Ninh+Ninh+Binh" target="_blank" rel="noopener">🧭 Chỉ đường</a></div></div>
+    <div class="card" id="mapcard-1"><span class="pill">01 · Biển cả</span><h3>Trạm 1: Bãi biển và cảng cá Giao Ninh</h3><p class="small-muted">Nhịp thở trùng khơi – nơi những chuyến thuyền mủng mang hải sản tươi rói cập bến.</p><div class="map-actions"><button type="button" class="btn btn-dark btn-small" onclick="showOnMap(1)">📍 Xem trên bản đồ</button><a class="btn btn-outline btn-small" href="https://www.google.com/maps/dir/?api=1&destination=Bai+bien+Giao+Ninh+Ninh+Binh" target="_blank" rel="noopener">🧭 Chỉ đường</a></div></div>
     <div class="card" id="mapcard-2"><span class="pill">02 · Làng nghề</span><h3>Trạm 2: Xưởng nước mắm truyền thống</h3><p class="small-muted">Số 37 Hòa Bình, Lâm Quang – câu chuyện nghề từ những giọt mắm.</p><div class="map-actions"><button type="button" class="btn btn-dark btn-small" onclick="showOnMap(2)">📍 Xem trên bản đồ</button><a class="btn btn-outline btn-small" href="https://www.google.com/maps/dir/?api=1&destination=37+Hoa+Binh+Lam+Quang+Giao+Ninh+Ninh+Binh" target="_blank" rel="noopener">🧭 Chỉ đường</a></div></div>
     <div class="card" id="mapcard-3"><span class="pill">03 · Di sản</span><h3>Trạm 3: Di tích lịch sử - văn hóa Đình Vuông và Chùa Bảo Hoa</h3><p class="small-muted">Hồng Phong – dấu ấn đình làng và cổ tự Bảo Hoa.</p><div class="map-actions"><button type="button" class="btn btn-dark btn-small" onclick="showOnMap(3)">📍 Xem trên bản đồ</button><a class="btn btn-outline btn-small" href="https://www.google.com/maps/dir/?api=1&destination=Dinh+Vuong+Chua+Bao+Hoa+Hong+Phong+Giao+Ninh" target="_blank" rel="noopener">🧭 Chỉ đường</a></div></div>
     <div class="card" id="mapcard-4"><span class="pill">04 · Kiến trúc</span><h3>Trạm 4: Nhà thờ Giáo xứ Đền Thánh Thức Hóa</h3><p class="small-muted">Thức Hóa – công trình kiến trúc giao thoa Đông và Tây.</p><div class="map-actions"><button type="button" class="btn btn-dark btn-small" onclick="showOnMap(4)">📍 Xem trên bản đồ</button><a class="btn btn-outline btn-small" href="https://www.google.com/maps/dir/?api=1&destination=7PG869HF%2BFW" target="_blank" rel="noopener">🧭 Chỉ đường</a></div></div>
@@ -511,7 +511,7 @@ const CONFIG = {
   // Mỗi video dùng ID YouTube (đoạn sau youtu.be/). Video chưa có: để youtubeId:"" -> hiện khung chờ.
   videos: [
     {youtubeId:"zDEocHbut5U", title:"Video mở đầu – Giao Ninh Living Trail", note:"Giới thiệu hành trình"},
-    {youtubeId:"8Yqq_5nawng", title:"Trạm 1 – Bãi biển và Cảng cá Giao Ninh", note:"Video Trạm 1"},
+    {youtubeId:"8Yqq_5nawng", title:"Trạm 1 – Bãi biển và cảng cá Giao Ninh", note:"Video Trạm 1"},
     {youtubeId:"f6KcntuigbQ", title:"Trạm 2 – Xưởng nước mắm truyền thống", note:"Video Trạm 2"},
     {youtubeId:"_0CYZHg_-cI", title:"Trạm 3 – Di tích lịch sử - văn hóa Đình Vuông và Chùa Bảo Hoa", note:"Video Trạm 3"},
     {youtubeId:"C__wBYRnJtg", title:"Trạm 4 – Nhà thờ Giáo xứ Đền Thánh Thức Hóa", note:"Video Trạm 4"},
@@ -526,7 +526,7 @@ const CONFIG = {
    Với triển khai chính thức cần chuyển xác thực sang máy chủ. */
 const STATIONS = [
  {
-  id:1,name:"Bãi biển và Cảng cá Giao Ninh",short:"Nhịp thở trùng khơi",place:"Bãi biển Giao Ninh",
+  id:1,name:"Bãi biển và cảng cá Giao Ninh",short:"Nhịp thở trùng khơi",place:"Bãi biển Giao Ninh",
   image:1,video:1,direction:"https://www.google.com/maps/dir/?api=1&destination=Bai+bien+Giao+Ninh+Ninh+Binh",
   messageTitle:"Lời nhắn từ biển cả",
   message:"Bà con ngư dân Giao Ninh mến chào du khách! Biển quê mình nay khang trang, xanh sạch hơn nhiều, vừa có ngọn đèn biển cao 31 mét, ngày đêm soi sáng dẫn đường cho những chuyến thuyền mủng chở đầy tôm, cá, mực, bề bề, ghẹ tươi rói cập bến, vừa có bãi cát mịn, hàng phi lao và nhiều hoạt động trải nghiệm vui tươi. Về với “Giao Ninh – Nơi biển gọi bình yên”, chúc cô bác và các bạn nghỉ ngơi thật thoải mái và nhớ cùng giữ gìn bãi biển sạch sẽ, không xả rác để biển mãi xanh, mãi bình yên nhé!",
@@ -534,7 +534,7 @@ const STATIONS = [
    {q:"Theo lời dẫn và quan sát tại Trạm 1, cảnh quan và hoạt động nào là đặc trưng của bãi biển Giao Ninh?",a:["Bãi cát mịn trải dài, hàng phi lao xanh mát; có tắm biển, cào ngao và trò chơi cộng đồng","Bãi cát vàng xen ghềnh đá, rừng dừa ven biển; có lặn ngắm san hô","Bãi bồi rừng ngập mặn, chỉ tham quan bằng thuyền, không tắm biển được"],hint:"Hãy nhớ lại bãi cát và hàng cây xanh bạn vừa thấy ven bờ, cùng các hoạt động mà lời dẫn nhắc tới nhé!",explain:"Lời dẫn Trạm 1 nêu rõ “bãi cát mịn trải dài, hàng phi lao xanh mát cùng các hoạt động tắm biển, cào ngao, trò chơi cộng đồng”. Ghềnh đá, rừng dừa, san hô là cảnh quan biển miền Trung; bãi bồi rừng ngập mặn là đặc trưng vùng cửa sông khác, không phải bãi tắm Giao Ninh."},
    {q:"Theo lời dẫn và lời nhắn của bà con ngư dân, những chuyến thuyền mủng cập bến cảng cá Giao Ninh mỗi ngày thường chở những loại hải sản nào?",a:["Tôm, cá, mực, bề bề, ghẹ","Cá ngừ đại dương, cá kiếm, cá thu đánh bắt xa bờ","Tôm hùm, bào ngư, ốc hương nuôi lồng bè"],hint:"Hãy đọc lại thẻ “Lời nhắn từ biển cả” – bà con đã kể tên các loại hải sản tươi rói cập bến mỗi ngày!",explain:"Thẻ lời nhắn kể đủ “tôm, cá, mực, bề bề, ghẹ”. Thuyền mủng là thuyền nhỏ đánh bắt gần bờ, không đi khơi xa đánh cá ngừ đại dương; tôm hùm, bào ngư nuôi lồng bè không phải đặc trưng nơi đây."}
   ],
-  done:"Chúc mừng! Bạn đã nhận DẤU 1/5. Rời khu vực Bãi biển và Cảng cá Giao Ninh, bạn đi vào phía khu dân cư thôn Lâm Quang để tới Trạm 2: Xưởng nước mắm truyền thống (số 37 đường Hòa Bình). Quãng đường khoảng 1,5 km, khoảng 5 phút xe máy."
+  done:"Chúc mừng! Bạn đã nhận DẤU 1/5. Rời khu vực Bãi biển và cảng cá Giao Ninh, bạn đi vào phía khu dân cư thôn Lâm Quang để tới Trạm 2: Xưởng nước mắm truyền thống (số 37 đường Hòa Bình). Quãng đường khoảng 1,5 km, khoảng 5 phút xe máy."
  },
  {
   id:2,name:"Xưởng nước mắm truyền thống",short:"Chuyện nghề từ những giọt mắm",place:"37 Hòa Bình, Lâm Quang",
@@ -598,7 +598,7 @@ function simpleHash(s){
  return (h>>>0).toString(16).padStart(8,"0");
 }
 // Chỉ lưu giá trị băm, không đặt mật mã dạng chữ rõ trong phần giao diện.
-const codeHashes=["cfd5a7b2","ec7cb3e9","3413311f","cf51a5e3","c1faf2b3"];
+const codeHashes=["161aff11","f73e2a9a","6624901f","a5fe20d4","d11eccec"];
 function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function renderStationCards(){
@@ -635,7 +635,7 @@ function playerHTML(v){
   ?`<div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.youtubeId)}?rel=0" title="${esc(v.title)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`
   :`<div class="yt-frame yt-wait"><div><span>🎬</span><b>Video đang cập nhật</b><small>Sẽ sớm có tại đây</small></div></div>`;
 }
-const CLIP_LABELS=["Giới thiệu hành trình","Bãi biển và Cảng cá","Xưởng nước mắm","Di tích lịch sử - văn hóa Đình Vuông và Chùa Bảo Hoa","Nhà thờ Thức Hóa","Bảo tàng Đồng Quê","Lời kết"];
+const CLIP_LABELS=["Giới thiệu hành trình","Bãi biển và cảng cá","Xưởng nước mắm","Di tích lịch sử - văn hóa Đình Vuông và Chùa Bảo Hoa","Nhà thờ Thức Hóa","Bảo tàng Đồng Quê","Lời kết"];
 function renderFeature(i){
  const v=CONFIG.videos[i];
  document.getElementById("featurePlayer").innerHTML=playerHTML(v);
