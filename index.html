@@ -92,6 +92,8 @@ h2{font-size:clamp(27px,3vw,38px);line-height:1.2;margin:7px 0 10px;color:var(--
 .gallery-item:hover img{transform:scale(1.05)}
 .gallery-item span{position:absolute;bottom:0;left:0;right:0;padding:25px 13px 12px;background:linear-gradient(transparent,#062f3acb);color:white;text-align:left;font-size:13px;font-weight:800}
 .station-detail{scroll-margin-top:95px}
+.station-cover img{display:block;width:100%;height:auto;border-radius:14px;margin:0 0 16px;box-shadow:0 6px 18px rgba(8,60,70,.12)}
+@media(max-width:700px){.station-cover img{aspect-ratio:4/5}}
 .station-detail .station-title{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}
 .station-title h3{margin:0;color:var(--deep);font-size:24px}
 .station-title p{margin:5px 0 0;color:var(--muted);font-size:14px}
@@ -672,6 +674,7 @@ function renderPassport(){
   const a1=!!(state.answers[s.id]&&state.answers[s.id][0]);
   const a2=!!(state.answers[s.id]&&state.answers[s.id][1]);
   return `<article class="card station-detail" id="station-${s.id}">
+   <picture class="station-cover"><source media="(max-width:700px)" srcset="covers/tram-${s.id}-mobile.jpg"><img src="covers/tram-${s.id}-desktop.jpg" alt="Ảnh bìa Trạm ${s.id}: ${esc(s.name)}" width="1920" height="700" loading="lazy" onerror="this.closest('picture').remove()"></picture>
    <div class="station-title"><div><div class="station-number">TRẠM ${s.id}</div><h3>${esc(s.name)}</h3><p>📍 ${esc(s.place)} · ${esc(s.short)}</p></div><span class="pill">${done?"✓ Đã check-in":unlocked?"Đã mở khóa":"🔒 Chưa mở khóa"}</span></div>
    <div class="access-box ${unlocked?"hidden":""}" id="access-${s.id}">
     <label for="code-${s.id}">🛂 Nhập mật mã in trên biển QR của Trạm ${s.id}</label>
