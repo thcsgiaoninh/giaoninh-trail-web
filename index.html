@@ -442,6 +442,21 @@ p,.small-muted,.section-head p{color:var(--text-2)}
 .partner-strip .partner-thumb{aspect-ratio:1/1}
 @media(max-width:900px){.partner-strip{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:620px){.partner-card{grid-template-columns:1fr}.partner-hero{aspect-ratio:4/3;max-height:none}.partner-hero img{object-position:center 40%}}
+
+/* ===== Quét mã QR ===== */
+.input-row .btn{white-space:nowrap}
+.btn-scan{background-color:#145B45;color:#fff;border:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;white-space:nowrap}
+.btn-scan:hover{background-color:#0F4636;color:#fff}
+.qr-box{max-width:480px;padding:20px}
+.qr-box h3{margin:0 44px 6px 0;font-family:Manrope,"Be Vietnam Pro",sans-serif;color:#123B45}
+.qr-reader{width:100%;min-height:260px;background-color:#0E2A2F;border-radius:14px;overflow:hidden;margin:10px 0}
+.qr-reader video{width:100%!important;height:auto!important;display:block;border-radius:14px}
+.qr-msg{font-size:15px;color:#15313B;min-height:1.2em}
+.qr-msg.error{background-color:#FFF1EB;border:1px solid #F27A4B;border-radius:12px;padding:10px 12px;color:#8A2E0C}
+.qr-confirm{background-color:#E6F2EE;border:1px solid #DCEFEA;border-radius:14px;padding:12px 14px;margin-top:8px}
+.qr-confirm p{margin:0 0 10px;color:#15313B}
+.qr-actions{justify-content:flex-end;margin-top:10px}
+@media(max-width:620px){.input-row .btn-scan{width:100%;min-height:50px;font-size:16px}.qr-box{padding:16px}}
 </style>
 </head>
 <body>
@@ -657,6 +672,20 @@ p,.small-muted,.section-head p{color:var(--text-2)}
 <div class="modal" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
  <div class="modal-box"><button class="modal-close" id="closeLightbox" aria-label="Đóng">×</button><img id="lightboxImage" alt="Ảnh phóng to"><p id="lightboxCaption" style="padding:0 8px;font-weight:800;color:var(--deep)"></p></div>
 </div>
+<div class="modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+ <div class="modal-box qr-box">
+  <button type="button" class="modal-close" onclick="closeQrScanner()" aria-label="Đóng">×</button>
+  <h3 id="qrTitle">📷 Quét mã QR – Trạm <span id="qrStation"></span></h3>
+  <p class="small-muted" id="qrHint">Hướng camera vào mã QR trên biển của trạm, giữ máy ổn định trong khung.</p>
+  <div id="qrReader" class="qr-reader"></div>
+  <div class="qr-msg" id="qrMsg" aria-live="polite"></div>
+  <div class="qr-confirm" id="qrConfirm" hidden>
+   <p id="qrConfirmText"></p>
+   <div class="map-actions"><button type="button" class="btn btn-scan" id="qrFill">✅ Điền ngay</button><button type="button" class="btn btn-outline" onclick="restartQrScan()">🔄 Quét lại</button></div>
+  </div>
+  <div class="map-actions qr-actions"><button type="button" class="btn btn-scan" id="qrRetry" onclick="restartQrScan()" hidden>🔄 Quét lại</button><button type="button" class="btn btn-outline" onclick="closeQrScanner()">Đóng / Hủy</button></div>
+ </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -852,7 +881,8 @@ function renderPassport(){
    <div class="access-box ${unlocked?"hidden":""}" id="access-${s.id}">
     <label for="code-${s.id}">🛂 Nhập mật mã in trên biển QR của Trạm ${s.id}</label>
     <div class="input-row"><input id="code-${s.id}" type="text" autocomplete="off" placeholder="Nhập mật mã tại trạm" aria-label="Mật mã trạm ${s.id}">
-    <button class="btn btn-dark" onclick="unlockStation(${s.id})">Mở khóa trạm</button></div>
+    <button class="btn btn-dark" onclick="unlockStation(${s.id})">Mở khóa trạm</button>
+    <button type="button" class="btn btn-scan" onclick="openQrScanner(${s.id})" aria-label="Quét mã QR bằng camera cho Trạm ${s.id}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="4" height="4" rx=".5"/><rect x="13" y="13" width="4" height="4" rx=".5"/><path d="M13 7h4v2M7 15v2h2"/></svg><span>Quét QR</span></button></div>
     <div class="feedback" id="code-feedback-${s.id}" aria-live="polite"></div>
    </div>
    <div class="locked-content ${unlocked?"show":""}" id="content-${s.id}">
@@ -1046,6 +1076,105 @@ document.querySelectorAll(".partner-thumb").forEach(b=>b.addEventListener("click
  document.getElementById("lightboxCaption").textContent=b.dataset.cap;
  document.getElementById("lightbox").classList.add("show");
 }));
+
+/* ===== Quét mã QR bằng camera (html5-qrcode) ===== */
+const QR_LIB_URLS=["https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js","https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"];
+let qrScanner=null,qrStationId=null,qrLibPromise=null,qrBusy=false;
+function loadQrLib(){
+ if(window.Html5Qrcode)return Promise.resolve();
+ if(qrLibPromise)return qrLibPromise;
+ qrLibPromise=QR_LIB_URLS.reduce((p,url)=>p.catch(()=>new Promise((ok,fail)=>{
+  const sc=document.createElement("script");sc.src=url;sc.async=true;
+  sc.onload=()=>window.Html5Qrcode?ok():fail();sc.onerror=()=>{sc.remove();fail()};document.head.appendChild(sc);
+ })),Promise.reject()).catch(()=>{qrLibPromise=null;throw new Error("LIB")});
+ return qrLibPromise;
+}
+function qrMessage(t,isErr){const m=document.getElementById("qrMsg");m.className="qr-msg"+(isErr?" error":"");m.innerHTML=t}
+function extractQrCode(text){
+ const raw=String(text||"").trim();let code=raw,tram=null;
+ try{
+  const u=new URL(raw);const p=u.searchParams;
+  const v=p.get("ma")||p.get("code")||p.get("pass")||p.get("matma");
+  if(v)code=v.trim();
+  const t=Number(p.get("tram"));if(t>=1&&t<=5)tram=t;
+ }catch(e){
+  const m=raw.match(/[?&](?:ma|code|pass|matma)=([^&#\s]+)/i);if(m)code=decodeURIComponent(m[1]).trim();
+ }
+ return {code,tram};
+}
+async function openQrScanner(id){
+ qrStationId=id;
+ document.getElementById("qrStation").textContent=id;
+ document.getElementById("qrConfirm").hidden=true;
+ document.getElementById("qrModal").classList.add("show");
+ await startQrScan();
+}
+async function startQrScan(){
+ if(qrBusy)return;qrBusy=true;
+ document.getElementById("qrRetry").hidden=true;
+ document.getElementById("qrReader").hidden=false;
+ qrMessage("⏳ Đang mở camera…");
+ try{
+  if(!window.isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+   throw Object.assign(new Error("insecure"),{name:"NotSupportedError"});
+  }
+  await loadQrLib();
+  if(!qrScanner)qrScanner=new Html5Qrcode("qrReader",{verbose:false});
+  const box=(w,h)=>{const s=Math.floor(Math.min(w,h)*0.72);return{width:s,height:s}};
+  await qrScanner.start({facingMode:"environment"},{fps:10,qrbox:box,aspectRatio:1},onQrSuccess,()=>{});
+  qrMessage("Hướng camera vào mã QR trên biển Trạm "+qrStationId+".");
+ }catch(err){
+  qrMessage(qrErrorText(err),true);
+  document.getElementById("qrReader").hidden=true;
+  document.getElementById("qrRetry").hidden=false;
+ }finally{qrBusy=false}
+}
+function qrErrorText(err){
+ const n=(err&&err.name)||"",msg=String((err&&err.message)||err||"");
+ if(msg==="LIB")return "⚠️ Không tải được công cụ quét QR (có thể do mạng yếu). Bạn hãy kiểm tra kết nối mạng hoặc <b>nhập mật mã bằng tay</b> trên biển QR.";
+ if(n==="NotAllowedError"||/permission|denied|notallowed/i.test(msg))return "🔒 Bạn chưa cho phép dùng camera. Hãy bấm biểu tượng ổ khóa/“aA” trên thanh địa chỉ → <b>Cho phép Camera</b> (trên iPhone: Cài đặt → Safari → Camera → Cho phép), rồi bấm <b>Quét lại</b>. Hoặc bạn có thể nhập mật mã bằng tay.";
+ if(n==="NotFoundError"||n==="OverconstrainedError"||/not ?found|no camera|requested device/i.test(msg))return "📵 Không tìm thấy camera trên thiết bị này. Bạn hãy nhập mật mã bằng tay trên biển QR.";
+ if(n==="NotReadableError"||/in use|could not start|notreadable/i.test(msg))return "📷 Camera đang được ứng dụng khác sử dụng. Hãy đóng ứng dụng đó rồi bấm <b>Quét lại</b>, hoặc nhập mật mã bằng tay.";
+ if(n==="NotSupportedError")return "⚠️ Trình duyệt này chưa hỗ trợ camera trên trang web. Hãy mở trang bằng <b>Chrome</b> (Android) hoặc <b>Safari</b> (iPhone), hoặc nhập mật mã bằng tay.";
+ return "⚠️ Chưa mở được camera. Bạn hãy bấm <b>Quét lại</b> hoặc nhập mật mã bằng tay trên biển QR.";
+}
+async function stopQrScan(){
+ const sc=qrScanner;qrScanner=null;
+ try{if(sc&&sc.isScanning)await sc.stop()}catch(e){}
+ try{if(sc)sc.clear()}catch(e){}
+ document.getElementById("qrReader").innerHTML="";
+}
+async function onQrSuccess(text){
+ await stopQrScan();
+ document.getElementById("qrReader").hidden=true;
+ const {code,tram}=extractQrCode(text);
+ if(!code){qrMessage("⚠️ Mã QR này không chứa mật mã. Bạn hãy bấm Quét lại.",true);document.getElementById("qrConfirm").hidden=false;document.getElementById("qrFill").hidden=true;return}
+ qrMessage("");
+ const id=qrStationId;
+ let t=`Đã quét được mật mã: <b>${esc(code)}</b>. Bạn có muốn điền vào ô nhập mật mã của Trạm ${id} không?`;
+ if(tram&&tram!==id)t+=`<br><small>⚠️ Lưu ý: mã QR này in trên biển <b>Trạm ${tram}</b>.</small>`;
+ document.getElementById("qrConfirmText").innerHTML=t;
+ const fill=document.getElementById("qrFill");fill.hidden=false;
+ fill.onclick=()=>{
+  const input=document.getElementById("code-"+id);
+  if(input){input.value=code;input.removeAttribute("aria-invalid");}
+  const fb=document.getElementById("code-feedback-"+id);
+  if(fb){fb.className="feedback";fb.textContent="Đã điền mật mã từ mã QR. Bấm “Mở khóa trạm” để kiểm tra.";}
+  closeQrScanner();
+  if(input){input.focus({preventScroll:true});input.scrollIntoView({behavior:"smooth",block:"center"})}
+ };
+ document.getElementById("qrConfirm").hidden=false;
+ fill.focus();
+}
+async function restartQrScan(){document.getElementById("qrConfirm").hidden=true;await stopQrScan();await startQrScan()}
+async function closeQrScanner(){
+ document.getElementById("qrModal").classList.remove("show");
+ document.getElementById("qrConfirm").hidden=true;
+ await stopQrScan();
+}
+document.getElementById("qrModal").addEventListener("click",e=>{if(e.target.id==="qrModal")closeQrScanner()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("qrModal").classList.contains("show"))closeQrScanner()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&document.getElementById("qrModal").classList.contains("show"))closeQrScanner()});
 </script>
 </body>
 </html>
