@@ -427,6 +427,21 @@ p,.small-muted,.section-head p{color:var(--text-2)}
 .pp-sub,.passport .stamp small,.pp-count span{color:#FFFFFF}
 .passport .stamp small{opacity:.92}
 .sidebar a.emblem,.sidebar a.emblem:hover{background-color:transparent;box-shadow:none}
+
+/* ===== Đối tác OCOP: Nước mắm Quất Lâm ===== */
+.partner-card{display:grid;grid-template-columns:minmax(220px,.8fr) 1.2fr;gap:22px;align-items:start}
+.partner-thumb{border:0;padding:0;background-color:transparent;cursor:zoom-in;border-radius:14px;overflow:hidden;display:block}
+.partner-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+.partner-thumb:hover img{transform:scale(1.04)}
+.partner-hero{aspect-ratio:3/4;max-height:420px;width:100%}
+.partner-info h3{font-family:Manrope,"Be Vietnam Pro",sans-serif;font-size:clamp(20px,2.4vw,26px);color:#123B45;margin:10px 0 6px}
+.partner-facts{list-style:none;padding:0;margin:12px 0 16px;display:grid;gap:8px;color:#15313B}
+.partner-facts li{background-color:#F4F8F6;border:1px solid #DCEFEA;border-radius:12px;padding:9px 12px;font-size:15px}
+.partner-facts a{color:#236B60;font-weight:700}
+.partner-strip{grid-column:1/-1;display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+.partner-strip .partner-thumb{aspect-ratio:1/1}
+@media(max-width:900px){.partner-strip{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:620px){.partner-card{grid-template-columns:1fr}.partner-hero{aspect-ratio:4/3;max-height:none}.partner-hero img{object-position:center 40%}}
 </style>
 </head>
 <body>
@@ -547,8 +562,23 @@ p,.small-muted,.section-head p{color:var(--text-2)}
    <div class="reward-code" id="rewardCode" style="filter:blur(7px);user-select:none">GNLT-5TRAM</div>
    <p class="small-muted">Xuất trình hộ chiếu số có 5/5 dấu tại cơ sở đối tác để được áp dụng ưu đãi. Mã không áp dụng cho sản phẩm rượu.</p>
   </div>
-  <div class="grid grid-3" style="margin-top:18px">
-   <div class="card"><div style="font-size:30px">🐟</div><h3>Cơ sở nước mắm truyền thống</h3><p class="small-muted">Đối tác OCOP · Cập nhật tên cơ sở, sản phẩm và mức ưu đãi sau khi có xác nhận.</p><span class="pill">Chờ cập nhật thông tin</span></div>
+  <div class="card partner-card" id="partner-quatlam" style="margin-top:18px">
+   <button type="button" class="partner-hero partner-thumb" data-full="ocop/san-pham-quat-lam.jpg" data-cap="Nước mắm truyền thống Quất Lâm – chai 500 ml và hộp quà" aria-label="Phóng to ảnh sản phẩm"><img src="ocop/san-pham-quat-lam-vua.jpg" alt="Nước mắm truyền thống Quất Lâm – chai 500 ml và hộp quà" loading="lazy"></button>
+   <div class="partner-info">
+    <span class="pill">🐟 Đối tác OCOP · Trạm 2</span>
+    <h3>Nước mắm truyền thống Quất Lâm</h3>
+    <p class="small-muted">Hộ kinh doanh Nguyễn Văn Hoan – nước mắm ủ chượp trong chum, phơi nắng tự nhiên theo cách làm truyền thống của làng biển Giao Ninh. Sản phẩm mang nhãn OCOP.</p>
+    <ul class="partner-facts">
+     <li><b>📍 Địa chỉ:</b> Số 57 đường Hòa Bình, xã Giao Ninh, tỉnh Ninh Bình</li>
+     <li><b>📞 Điện thoại:</b> <a href="tel:0989001352">0989 001 352</a></li>
+     <li><b>🍶 Sản phẩm:</b> Chai 500 ml · Hộp quà 2 chai · Thùng 6 chai</li>
+     <li><b>🎁 Ưu đãi:</b> Xuất trình Hộ chiếu số đủ 5/5 dấu tại cơ sở</li>
+    </ul>
+    <div class="map-actions"><a class="btn btn-dark btn-small" href="tel:0989001352">📞 Gọi cơ sở</a><a class="btn btn-outline btn-small" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=57%20H%C3%B2a%20B%C3%ACnh%2C%20Giao%20Ninh%2C%20Ninh%20B%C3%ACnh">🧭 Chỉ đường</a></div>
+   </div>
+   <div class="partner-strip"><button type="button" class="partner-thumb" data-full="ocop/san-chum-ung-flycam.jpg" data-cap="Sân chum ủ chượp nhìn từ trên cao" aria-label="Phóng to: Sân chum ủ chượp nhìn từ trên cao"><img src="ocop/san-chum-ung-flycam-nho.jpg" alt="Sân chum ủ chượp nhìn từ trên cao" loading="lazy"></button><button type="button" class="partner-thumb" data-full="ocop/chum-ung-ngoai-troi-1.jpg" data-cap="Những chum ủ chượp phơi nắng ngoài trời" aria-label="Phóng to: Những chum ủ chượp phơi nắng ngoài trời"><img src="ocop/chum-ung-ngoai-troi-1-nho.jpg" alt="Những chum ủ chượp phơi nắng ngoài trời" loading="lazy"></button><button type="button" class="partner-thumb" data-full="ocop/chum-ung-ngoai-troi-2.jpg" data-cap="Hàng chum ủ dưới lưới che nắng" aria-label="Phóng to: Hàng chum ủ dưới lưới che nắng"><img src="ocop/chum-ung-ngoai-troi-2-nho.jpg" alt="Hàng chum ủ dưới lưới che nắng" loading="lazy"></button><button type="button" class="partner-thumb" data-full="ocop/chum-sanh-trong-xuong.jpg" data-cap="Chum sành và chai thủy tinh trong xưởng" aria-label="Phóng to: Chum sành và chai thủy tinh trong xưởng"><img src="ocop/chum-sanh-trong-xuong-nho.jpg" alt="Chum sành và chai thủy tinh trong xưởng" loading="lazy"></button><button type="button" class="partner-thumb" data-full="ocop/thanh-pham-dong-thung.jpg" data-cap="Thành phẩm đóng thùng 6 chai × 500 ml" aria-label="Phóng to: Thành phẩm đóng thùng 6 chai × 500 ml"><img src="ocop/thanh-pham-dong-thung-nho.jpg" alt="Thành phẩm đóng thùng 6 chai × 500 ml" loading="lazy"></button><button type="button" class="partner-thumb" data-full="ocop/thanh-pham-hop-qua.jpg" data-cap="Hộp quà 2 chai và thùng thành phẩm" aria-label="Phóng to: Hộp quà 2 chai và thùng thành phẩm"><img src="ocop/thanh-pham-hop-qua-nho.jpg" alt="Hộp quà 2 chai và thùng thành phẩm" loading="lazy"></button><button type="button" class="partner-thumb" data-full="ocop/chum-sanh-ngoai-troi.jpg" data-cap="Chum sành ủ nước mắm ngoài trời" aria-label="Phóng to: Chum sành ủ nước mắm ngoài trời"><img src="ocop/chum-sanh-ngoai-troi-nho.jpg" alt="Chum sành ủ nước mắm ngoài trời" loading="lazy"></button><button type="button" class="partner-thumb" data-full="ocop/phoi-nang-nuoc-mam.jpg" data-cap="Chậu sành phơi nắng nước mắm" aria-label="Phóng to: Chậu sành phơi nắng nước mắm"><img src="ocop/phoi-nang-nuoc-mam-nho.jpg" alt="Chậu sành phơi nắng nước mắm" loading="lazy"></button></div>
+  </div>
+  <div class="grid grid-2" style="margin-top:18px">
    <div class="card"><div style="font-size:30px">🌾</div><h3>Sản phẩm đặc trưng địa phương</h3><p class="small-muted">Bổ sung hình ảnh, tên sản phẩm, địa chỉ và thông tin liên hệ của đối tác.</p><span class="pill">Chờ cập nhật thông tin</span></div>
    <div class="card"><div style="font-size:30px">🏡</div><h3>Đặc sản Bảo tàng Đồng Quê</h3><p class="small-muted">Chỉ đăng thông tin các cơ sở đã ký giấy xác nhận tham gia chương trình.</p><span class="pill">Chờ cập nhật thông tin</span></div>
   </div>
@@ -992,6 +1022,12 @@ renderFeature(0);route();window.addEventListener("hashchange",route);renderStati
   },300);
  }catch(e){}
 })();
+
+document.querySelectorAll(".partner-thumb").forEach(b=>b.addEventListener("click",()=>{
+ document.getElementById("lightboxImage").src=b.dataset.full;
+ document.getElementById("lightboxCaption").textContent=b.dataset.cap;
+ document.getElementById("lightbox").classList.add("show");
+}));
 </script>
 </body>
 </html>
