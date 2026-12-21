@@ -481,7 +481,7 @@ h2{color:var(--brown);letter-spacing:-.2px;font-size:clamp(24px,2.6vw,32px)}
   <div class="reward">
    <div style="font-size:36px">🎁</div><h3 style="margin:5px 0;color:var(--deep)">Mã ưu đãi dành cho bạn</h3>
    <p id="rewardLocked">Hoàn thành đủ 5 trạm để mở khóa mã ưu đãi OCOP.</p>
-   <div class="reward-code" id="rewardCode" style="filter:blur(7px);user-select:none">GNLT-5DAU</div>
+   <div class="reward-code" id="rewardCode" style="filter:blur(7px);user-select:none">GNLT-5TRAM</div>
    <p class="small-muted">Xuất trình hộ chiếu số có 5/5 dấu tại cơ sở đối tác để được áp dụng ưu đãi. Mã không áp dụng cho sản phẩm rượu.</p>
   </div>
   <div class="grid grid-3" style="margin-top:18px">
@@ -692,7 +692,7 @@ function playerHTML(v){
   ?`<div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.youtubeId)}?rel=0" title="${esc(v.title)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`
   :`<div class="yt-frame yt-wait"><div><span>🎬</span><b>Video đang cập nhật</b><small>Sẽ sớm có tại đây</small></div></div>`;
 }
-const CLIP_LABELS=["Giới thiệu hành trình","Bãi biển và cảng cá","Xưởng nước mắm","Di tích lịch sử - văn hóa Đình Vuông và Chùa Bảo Hoa","Nhà thờ Thức Hóa","Bảo tàng Đồng Quê","Lời kết"];
+const CLIP_LABELS=["Giới thiệu hành trình","Bãi biển và cảng cá","Xưởng nước mắm","Di tích lịch sử - văn hóa Đình Vuông và Chùa Bảo Hoa","Nhà thờ Thức Hóa","Bảo tàng Đồng Quê","Kết thúc hành trình"];
 function renderFeature(i){
  const v=CONFIG.videos[i];
  document.getElementById("featurePlayer").innerHTML=playerHTML(v);
@@ -810,7 +810,7 @@ function updateReward(){
  document.getElementById("rewardLocked").textContent=complete?"🎉 Chúc mừng! Hộ chiếu số của bạn đã đủ 5/5 dấu. Mã ưu đãi đã được mở khóa.":"Hoàn thành đủ 5 trạm để mở khóa mã ưu đãi OCOP.";
  document.getElementById("rewardCode").style.filter=complete?"none":"blur(7px)";
  document.getElementById("rewardCode").style.userSelect=complete?"text":"none";
- document.getElementById("rewardCode").setAttribute("aria-label",complete?"Mã ưu đãi GNLT-5DAU":"Mã ưu đãi đang khóa");
+ document.getElementById("rewardCode").setAttribute("aria-label",complete?"Mã ưu đãi GNLT-5TRAM":"Mã ưu đãi đang khóa");
 }
 const postcardPhoto=new Image();postcardPhoto.onload=()=>drawPostcard();
 function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
