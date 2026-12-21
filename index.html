@@ -749,7 +749,7 @@ const STATIONS = [
  {
   id:3,name:"Di tích lịch sử - văn hóa Đình Vuông và Chùa Bảo Hoa",short:"Dấu ấn Đình Vuông & Cổ tự Bảo Hoa",place:"Hồng Phong",
   image:3,video:3,
-  directionsUrl:"https://www.google.com/maps/search/?api=1&query=Đình+Vuông+Chùa+Bảo+Hoa+Giao+Ninh+Ninh+Bình",
+  directionsUrl:"https://www.google.com/maps/search/?api=1&query=Đình+Vuông+Giao+Ninh+Ninh+Bình",
   messageTitle:"Dấu ấn Đình Vuông & Cổ tự Bảo Hoa",
   message:"Từ mái đình cổ kính Đình Vuông gắn với truyền thống dựng làng, giữ nước đến Chùa Bảo Hoa – ngôi cổ tự mang kiến trúc “tiền nhất hậu đinh” cùng những cổ vật hàng trăm năm tuổi tại thôn Hồng Phong, xã Giao Ninh – cụm di tích luôn lưu giữ trọn vẹn hồn xưa quê biển. Người dân Giao Ninh mến chào du khách và mong mọi người cùng giữ gìn sự trang nghiêm, thanh tịnh khi về tham quan, chiêm bái.",
   questions:[
@@ -1028,7 +1028,7 @@ function setupSurvey(){
  });
 }
 // Từ khóa/tọa độ hiển thị từng trạm trên bản đồ nhúng (có thể thay bằng tọa độ chính xác "vĩ độ,kinh độ").
-const MAP_QUERIES=["Bãi biển Giao Ninh, Ninh Bình","37 Hòa Bình, Lâm Quang, Giao Ninh, Ninh Bình","Chùa Bảo Hoa, Hồng Phong, Giao Ninh, Ninh Bình","7PG869HF+FW","Bảo tàng Đồng Quê, Bỉnh Di, Giao Ninh, Ninh Bình"];
+const MAP_QUERIES=["Bãi biển Giao Ninh, Ninh Bình","37 Hòa Bình, Lâm Quang, Giao Ninh, Ninh Bình","Đình Vuông, Giao Ninh, Ninh Bình","7PG869HF+FW","Bảo tàng Đồng Quê, Bỉnh Di, Giao Ninh, Ninh Bình"];
 function mapEmbed(q,z){return "https://maps.google.com/maps?q="+encodeURIComponent(q)+"&z="+(z||15)+"&hl=vi&output=embed"}
 function showOnMap(id){
  const frame=document.getElementById("myMap");
