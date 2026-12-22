@@ -458,13 +458,15 @@ p,.small-muted,.section-head p{color:var(--text-2)}
 .qr-actions{justify-content:flex-end;margin-top:10px}
 @media(max-width:620px){.input-row .btn-scan{width:100%;min-height:50px;font-size:16px}.qr-box{padding:16px}}
 
-/* ===== Thống kê khách tham gia ===== */
-.trail-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px}
-.ts-item{display:flex;align-items:center;gap:12px;background-color:#FFFFFF;border:1px solid #DCEFEA;border-radius:16px;padding:12px 16px;box-shadow:0 6px 18px rgba(18,59,69,.06)}
-.ts-ico{width:44px;height:44px;border-radius:12px;background-color:#E6F2EE;display:grid;place-items:center;font-size:22px;flex:none}
-.ts-item b{display:block;font-family:Manrope,"Be Vietnam Pro",sans-serif;font-size:26px;line-height:1.1;color:#123B45}
-.ts-item small{color:#52666A;font-size:13.5px}
-@media(max-width:520px){.trail-stats{gap:8px}.ts-item{padding:10px;gap:8px}.ts-ico{width:36px;height:36px;font-size:18px}.ts-item b{font-size:22px}.ts-item small{font-size:12.5px}}
+/* ===== Thống kê khách (thanh bên) ===== */
+.side-stats{margin:22px 6px 4px;padding:14px 14px 6px;border-radius:16px;background-color:#E6F2EE;border:1px solid #DCEFEA}
+.side-stats-title{font-family:Manrope,"Be Vietnam Pro",sans-serif;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#236B60;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.side-stat{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid #DCEFEA}
+.side-stats-title+.side-stat{border-top:0}
+.ss-ico{width:38px;height:38px;flex:none;border-radius:12px;background-color:#FFFFFF;color:#2D8275;display:grid;place-items:center;font-size:16px;box-shadow:0 2px 6px rgba(18,59,69,.08)}
+.ss-ico.gold{color:#B8501F}
+.side-stat b{display:block;font-family:Manrope,"Be Vietnam Pro",sans-serif;font-size:22px;font-weight:800;line-height:1.1;color:#123B45}
+.side-stat small{display:block;font-size:12.5px;color:#52666A;line-height:1.3}
 </style>
 </head>
 <body>
@@ -482,6 +484,11 @@ p,.small-muted,.section-head p{color:var(--text-2)}
  <a href="#ocop" data-view="ocop"><i class="fa-solid fa-gift"></i>Ưu đãi & OCOP</a>
  <a href="#postcard" data-view="postcard"><i class="fa-solid fa-envelope-open-text"></i>Bưu thiếp số</a>
  <a href="#survey" data-view="survey"><i class="fa-solid fa-comment-dots"></i>Cảm nhận của bạn</a>
+ <div class="side-stats" id="trailStats" aria-live="polite">
+  <div class="side-stats-title"><i class="fa-solid fa-chart-simple"></i>Hành trình đã đón</div>
+  <div class="side-stat"><span class="ss-ico"><i class="fa-solid fa-user-group"></i></span><div><b id="statJoin">–</b><small>lượt khách tham gia</small></div></div>
+  <div class="side-stat"><span class="ss-ico gold"><i class="fa-solid fa-medal"></i></span><div><b id="statDone">–</b><small>lượt hoàn thành 5/5 trạm</small></div></div>
+ </div>
 </aside>
 <div class="scrim" id="scrim"></div>
 <div class="content">
@@ -561,10 +568,6 @@ p,.small-muted,.section-head p{color:var(--text-2)}
 <section class="view" id="passport">
  <div class="container">
   <div class="section-head"><div><div class="kicker">Dấu chân khám phá</div><h2>Hộ chiếu số Giao Ninh</h2><p>Nhập mật mã được in trên biển QR tại mỗi trạm, sau đó hoàn thành hai thử thách để nhận dấu.</p></div><span class="pill">💾 Tự động lưu trên thiết bị</span></div>
-  <div class="trail-stats" id="trailStats" aria-live="polite">
-   <div class="ts-item"><span class="ts-ico">👥</span><div><b id="statJoin">–</b><small>khách đã tham gia</small></div></div>
-   <div class="ts-item"><span class="ts-ico">🏅</span><div><b id="statDone">–</b><small>khách hoàn thành 5/5 trạm</small></div></div>
-  </div>
   <div class="passport">
    <div class="passport-top">
     <div class="pp-brand"><span class="pp-icon"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="6" y="3" width="20" height="26" rx="3"/><circle cx="16" cy="13" r="5"/><path d="M11 13h10M16 8c2 1.5 2 8.5 0 10M16 8c-2 1.5-2 8.5 0 10M11 23h10"/></svg></span>
@@ -1060,7 +1063,7 @@ function setupExtras(){
  document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("lightbox").classList.remove("show")});
  document.getElementById("resetPassport").addEventListener("click",()=>{
   if(!confirm("Xóa toàn bộ dấu và câu trả lời trên thiết bị này để làm lại hành trình?"))return;
-  state.stamps=[];state.unlocked=[];state.answers={};saveState();toast("Đã làm mới Hộ chiếu số");
+  setCounted({});state.stamps=[];state.unlocked=[];state.answers={};saveState();toast("Đã làm mới Hộ chiếu số");
  });
  postcardPhoto.src=CONFIG.images[0].src;
 }
@@ -1200,7 +1203,7 @@ function bindDirectionLinks(){
 }
 bindDirectionLinks();
 
-/* ===== Đếm khách tham gia / hoàn thành (bộ đếm ẩn danh, mỗi thiết bị tính 1 lần) ===== */
+/* ===== Đếm lượt khách tham gia / hoàn thành (bộ đếm ẩn danh; "Làm lại hành trình" = lượt mới) ===== */
 const COUNTER_API="https://abacus.jasoncameron.dev",COUNTER_NS="giaoninh-trail-thcsgn",COUNTED_KEY="gnlt_counted_v1";
 function getCounted(){try{return JSON.parse(localStorage.getItem(COUNTED_KEY))||{}}catch(e){return {}}}
 function setCounted(o){try{localStorage.setItem(COUNTED_KEY,JSON.stringify(o))}catch(e){}}
