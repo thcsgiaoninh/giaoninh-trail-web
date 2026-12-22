@@ -668,7 +668,7 @@ p,.small-muted,.section-head p{color:var(--text-2)}
     <div class="form-field"><label for="recommend">Bạn có giới thiệu hành trình cho người thân không?</label><select id="recommend"><option value="">Chọn câu trả lời</option><option>Chắc chắn có</option><option>Có thể</option><option>Không</option></select></div>
     <div class="form-field full"><label for="suggestion">Góp ý của bạn để hành trình tốt hơn</label><textarea id="suggestion" rows="3" placeholder="Chia sẻ điều bạn yêu thích hoặc đề xuất..."></textarea></div>
    </div>
-   <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px"><button class="btn btn-dark" type="submit">Gửi khảo sát</button><span class="small-muted" id="surveyStatus">Dữ liệu khảo sát lưu trên thiết bị đang sử dụng.</span></div>
+   <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px"><button class="btn btn-dark" type="submit">Gửi khảo sát</button><span class="small-muted" id="surveyStatus">Ý kiến của bạn được gửi ẩn danh tới Ban tổ chức.</span></div>
   </form>
  </div>
 </section>
@@ -1033,10 +1033,13 @@ function setupSurvey(){
  }));
  document.getElementById("surveyForm").addEventListener("submit",e=>{
   e.preventDefault();
-  const data={stars:selectedStars||null,origin:document.getElementById("origin").value,company:document.getElementById("company").value,transport:document.getElementById("transport").value,favorite:document.getElementById("favorite").value,recommend:document.getElementById("recommend").value,suggestion:document.getElementById("suggestion").value,createdAt:new Date().toISOString()};
-  try{const arr=JSON.parse(localStorage.getItem(SURVEY_KEY)||"[]");arr.push(data);localStorage.setItem(SURVEY_KEY,JSON.stringify(arr));}
-  catch(err){document.getElementById("surveyStatus").textContent="Không thể lưu khảo sát trên thiết bị này.";return}
-  document.getElementById("surveyStatus").textContent="Cảm ơn bạn! Ý kiến đã được lưu trên thiết bị.";
+  const data={stars:selectedStars||null,origin:document.getElementById("origin").value,company:document.getElementById("company").value,transport:document.getElementById("transport").value,favorite:document.getElementById("favorite").value,recommend:document.getElementById("recommend").value,suggestion:document.getElementById("suggestion").value.trim(),createdAt:new Date().toISOString()};
+  const st=document.getElementById("surveyStatus");
+  const answered=data.stars||data.origin||data.company||data.transport||data.favorite||data.recommend||data.suggestion;
+  if(!answered){st.textContent="Cảm ơn bạn đã ghé thăm! Bạn có thể chọn bất kỳ câu nào để góp ý.";return}
+  try{const arr=JSON.parse(localStorage.getItem(SURVEY_KEY)||"[]");arr.push(data);localStorage.setItem(SURVEY_KEY,JSON.stringify(arr));}catch(err){}
+  queueSurvey(data);
+  st.textContent="Cảm ơn bạn! Ý kiến đã được gửi tới Ban tổ chức.";
   e.target.reset();selectedStars=0;document.querySelectorAll(".star").forEach(s=>s.classList.remove("selected"));toast("Cảm ơn bạn đã góp ý!");
  });
 }
@@ -1230,6 +1233,31 @@ async function loadStats(){
 }
 {const _save=saveState;saveState=function(){const r=_save.apply(this,arguments);syncCounters();return r}}
 syncCounters().then(loadStats);
+
+/* ===== Gửi khảo sát về Google Biểu mẫu (ẩn danh) ===== */
+const GFORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSea2VLvvkBdyq0yyMtjngy0iqpwbIOE0m_j1OU7cUVW_XpBgA/formResponse";
+const GFORM_FIELDS={stars:"entry.388851220",origin:"entry.1694109034",company:"entry.1226670962",transport:"entry.1453901506",favorite:"entry.734955420",recommend:"entry.956230375",suggestion:"entry.1692668577"};
+const SURVEY_PENDING_KEY="gnlt_survey_pending_v1";
+function pendingSurveys(){try{return JSON.parse(localStorage.getItem(SURVEY_PENDING_KEY))||[]}catch(e){return []}}
+function savePending(a){try{localStorage.setItem(SURVEY_PENDING_KEY,JSON.stringify(a))}catch(e){}}
+async function sendSurvey(d){
+ const body=new URLSearchParams();
+ for(const [k,f] of Object.entries(GFORM_FIELDS)){
+  let v=d[k];if(k==="stars"&&v)v=v+" sao";
+  if(v)body.append(f,String(v));
+ }
+ await fetch(GFORM_URL,{method:"POST",mode:"no-cors",body});
+}
+async function flushSurveys(){
+ if(!navigator.onLine)return;
+ let q=pendingSurveys();
+ while(q.length){
+  try{await sendSurvey(q[0]);q.shift();savePending(q)}catch(e){break}
+ }
+}
+function queueSurvey(d){const q=pendingSurveys();q.push(d);savePending(q);flushSurveys()}
+window.addEventListener("online",flushSurveys);
+flushSurveys();
 </script>
 </body>
 </html>
