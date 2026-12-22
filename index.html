@@ -457,6 +457,14 @@ p,.small-muted,.section-head p{color:var(--text-2)}
 .qr-confirm p{margin:0 0 10px;color:#15313B}
 .qr-actions{justify-content:flex-end;margin-top:10px}
 @media(max-width:620px){.input-row .btn-scan{width:100%;min-height:50px;font-size:16px}.qr-box{padding:16px}}
+
+/* ===== Thống kê khách tham gia ===== */
+.trail-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px}
+.ts-item{display:flex;align-items:center;gap:12px;background-color:#FFFFFF;border:1px solid #DCEFEA;border-radius:16px;padding:12px 16px;box-shadow:0 6px 18px rgba(18,59,69,.06)}
+.ts-ico{width:44px;height:44px;border-radius:12px;background-color:#E6F2EE;display:grid;place-items:center;font-size:22px;flex:none}
+.ts-item b{display:block;font-family:Manrope,"Be Vietnam Pro",sans-serif;font-size:26px;line-height:1.1;color:#123B45}
+.ts-item small{color:#52666A;font-size:13.5px}
+@media(max-width:520px){.trail-stats{gap:8px}.ts-item{padding:10px;gap:8px}.ts-ico{width:36px;height:36px;font-size:18px}.ts-item b{font-size:22px}.ts-item small{font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -520,7 +528,7 @@ p,.small-muted,.section-head p{color:var(--text-2)}
     <div class="card" id="mapcard-2"><span class="pill">02 · Làng nghề</span><h3>Trạm 2: Xưởng nước mắm truyền thống</h3><p class="small-muted">Số 57 Hòa Bình, Lâm Quang – câu chuyện nghề từ những giọt mắm.</p><div class="map-actions"><button type="button" class="btn btn-dark btn-small" onclick="showOnMap(2)">📍 Xem trên bản đồ</button><a class="btn btn-outline btn-small js-directions" data-station="2" href="#" target="_blank" rel="noopener noreferrer">🧭 Chỉ đường</a></div></div>
     <div class="card" id="mapcard-3"><span class="pill">03 · Di sản</span><h3>Trạm 3: Di tích lịch sử - văn hóa Đình Vuông và Chùa Bảo Hoa</h3><p class="small-muted">Hồng Phong – dấu ấn đình làng và cổ tự Bảo Hoa.</p><div class="map-actions"><button type="button" class="btn btn-dark btn-small" onclick="showOnMap(3)">📍 Xem trên bản đồ</button><a class="btn btn-outline btn-small js-directions" data-station="3" href="#" target="_blank" rel="noopener noreferrer">🧭 Chỉ đường</a></div></div>
     <div class="card" id="mapcard-4"><span class="pill">04 · Kiến trúc</span><h3>Trạm 4: Nhà thờ Giáo xứ Đền Thánh Thức Hóa</h3><p class="small-muted">Thức Hóa – công trình kiến trúc giao thoa Đông và Tây.</p><div class="map-actions"><button type="button" class="btn btn-dark btn-small" onclick="showOnMap(4)">📍 Xem trên bản đồ</button><a class="btn btn-outline btn-small js-directions" data-station="4" href="#" target="_blank" rel="noopener noreferrer">🧭 Chỉ đường</a></div></div>
-    <div class="card" id="mapcard-5"><span class="pill">05 · Ký ức làng quê</span><h3>Trạm 5: Bảo tàng Đồng Quê</h3><p class="small-muted">Bình Di – không gian lưu giữ nếp nhà xưa và sản phẩm quê hương.</p><div class="map-actions"><button type="button" class="btn btn-dark btn-small" onclick="showOnMap(5)">📍 Xem trên bản đồ</button><a class="btn btn-outline btn-small js-directions" data-station="5" href="#" target="_blank" rel="noopener noreferrer">🧭 Chỉ đường</a></div></div>
+    <div class="card" id="mapcard-5"><span class="pill">05 · Ký ức làng quê</span><h3>Trạm 5: Bảo tàng Đồng Quê</h3><p class="small-muted">Bỉnh Di – không gian lưu giữ nếp nhà xưa và sản phẩm quê hương.</p><div class="map-actions"><button type="button" class="btn btn-dark btn-small" onclick="showOnMap(5)">📍 Xem trên bản đồ</button><a class="btn btn-outline btn-small js-directions" data-station="5" href="#" target="_blank" rel="noopener noreferrer">🧭 Chỉ đường</a></div></div>
    </div>
   </div>
   <p class="map-hint" id="mapHint"></p>
@@ -553,6 +561,10 @@ p,.small-muted,.section-head p{color:var(--text-2)}
 <section class="view" id="passport">
  <div class="container">
   <div class="section-head"><div><div class="kicker">Dấu chân khám phá</div><h2>Hộ chiếu số Giao Ninh</h2><p>Nhập mật mã được in trên biển QR tại mỗi trạm, sau đó hoàn thành hai thử thách để nhận dấu.</p></div><span class="pill">💾 Tự động lưu trên thiết bị</span></div>
+  <div class="trail-stats" id="trailStats" aria-live="polite">
+   <div class="ts-item"><span class="ts-ico">👥</span><div><b id="statJoin">–</b><small>khách đã tham gia</small></div></div>
+   <div class="ts-item"><span class="ts-ico">🏅</span><div><b id="statDone">–</b><small>khách hoàn thành 5/5 trạm</small></div></div>
+  </div>
   <div class="passport">
    <div class="passport-top">
     <div class="pp-brand"><span class="pp-icon"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="6" y="3" width="20" height="26" rx="3"/><circle cx="16" cy="13" r="5"/><path d="M11 13h10M16 8c2 1.5 2 8.5 0 10M16 8c-2 1.5-2 8.5 0 10M11 23h10"/></svg></span>
@@ -575,7 +587,7 @@ p,.small-muted,.section-head p{color:var(--text-2)}
    <div style="font-size:36px">🎁</div><h3 style="margin:5px 0;color:var(--deep)">Mã ưu đãi dành cho bạn</h3>
    <p id="rewardLocked">Hoàn thành đủ 5 trạm để mở khóa mã ưu đãi OCOP.</p>
    <div class="reward-code" id="rewardCode" style="filter:blur(7px);user-select:none">GNLT-5TRAM</div>
-   <p class="small-muted">Xuất trình hộ chiếu số có 5/5 dấu tại cơ sở đối tác để được áp dụng ưu đãi. Mã không áp dụng cho sản phẩm rượu.</p>
+   <p class="small-muted">Xuất trình hộ chiếu số có 5/5 dấu tại cơ sở đối tác để được áp dụng ưu đãi.</p>
   </div>
   <div class="card partner-card" id="partner-quatlam" style="margin-top:18px">
    <button type="button" class="partner-hero partner-thumb" data-full="ocop/san-pham-quat-lam.jpg" data-cap="Nước mắm truyền thống Quất Lâm – chai 500 ml và hộp quà" aria-label="Phóng to ảnh sản phẩm"><img src="ocop/san-pham-quat-lam-vua.jpg" alt="Nước mắm truyền thống Quất Lâm – chai 500 ml và hộp quà" loading="lazy"></button>
@@ -610,7 +622,7 @@ p,.small-muted,.section-head p{color:var(--text-2)}
     <span class="pill">🏡 Đặc sản Bảo tàng Đồng Quê · Trạm 5</span>
     <h3>Hộ kinh doanh Ngô Thị Khiếu – Bảo tàng Đồng Quê</h3>
     <p class="small-muted">Rượu nếp nấu thủ công từ gạo nếp cái hoa vàng tuyển chọn kết hợp men truyền thống, được ngâm ủ kỹ lưỡng tạo nên hương thơm nồng nàn, vị êm dịu đặc trưng của vùng đồng bằng Bắc Bộ.</p>
-    <ul class="partner-facts"><li><b>📍 Địa chỉ:</b> Thôn Bình Di Tây, xã Giao Ninh</li><li><b>👤 Giám đốc:</b> Ngô Thị Khiếu</li><li><b>📞 Phó giám đốc:</b> Hoàng Văn Khánh – <a href="tel:0989748185">0989 748 185</a></li><li><b>⭐ Sản phẩm OCOP 3 sao:</b> Rượu nếp Bảo tàng Đồng Quê; Rượu nếp cái hoa vàng Bảo tàng Đồng Quê</li><li><b>⚠️ Lưu ý:</b> Sản phẩm rượu chỉ bán cho người từ đủ 18 tuổi; mã ưu đãi <span style="white-space:nowrap">GNLT-5TRAM</span> không áp dụng cho rượu</li></ul>
+    <ul class="partner-facts"><li><b>📍 Địa chỉ:</b> Thôn Bỉnh Di Tây, xã Giao Ninh</li><li><b>👤 Giám đốc:</b> Ngô Thị Khiếu</li><li><b>📞 Phó giám đốc:</b> Hoàng Văn Khánh – <a href="tel:0989748185">0989 748 185</a></li><li><b>⭐ Sản phẩm OCOP 3 sao:</b> Rượu nếp Bảo tàng Đồng Quê; Rượu nếp cái hoa vàng Bảo tàng Đồng Quê</li><li><b>⚠️ Lưu ý:</b> Sản phẩm rượu chỉ bán cho người từ đủ 18 tuổi</li></ul>
     <div class="map-actions"><a class="btn btn-dark btn-small" href="tel:0989748185">📞 Gọi cơ sở</a><a class="btn btn-outline btn-small" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=B%E1%BA%A3o%20t%C3%A0ng%20%C4%90%E1%BB%93ng%20Qu%C3%AA%2C%20Giao%20Ninh%2C%20Ninh%20B%C3%ACnh">🧭 Chỉ đường</a></div>
    </div>
    
@@ -640,13 +652,13 @@ p,.small-muted,.section-head p{color:var(--text-2)}
 
 <section class="view" id="survey">
  <div class="container">
-  <div class="section-head"><div><div class="kicker">Chia sẻ cảm nhận</div><h2>Khảo sát 1 phút</h2><p>Góp ý của bạn giúp hành trình Giao Ninh Living Trail ngày càng tốt hơn. Khảo sát không yêu cầu họ tên, số điện thoại hay email.</p></div></div>
+  <div class="section-head"><div><div class="kicker">Chia sẻ cảm nhận</div><h2>Khảo sát 1 phút</h2><p>Góp ý của bạn giúp hành trình Giao Ninh Living Trail ngày càng tốt hơn. Khảo sát không yêu cầu họ tên, số điện thoại hay email. Tất cả câu hỏi đều không bắt buộc – bạn trả lời câu nào cũng được.</p></div></div>
   <form class="card" id="surveyForm">
    <div class="form-grid">
-    <div class="form-field"><label>Bạn đánh giá hành trình mấy sao? *</label><div class="stars" id="starPicker" role="group" aria-label="Đánh giá sao">
+    <div class="form-field"><label>Bạn đánh giá hành trình mấy sao?</label><div class="stars" id="starPicker" role="group" aria-label="Đánh giá sao">
      <button type="button" class="star" data-star="1">★</button><button type="button" class="star" data-star="2">★</button><button type="button" class="star" data-star="3">★</button><button type="button" class="star" data-star="4">★</button><button type="button" class="star" data-star="5">★</button>
     </div></div>
-    <div class="form-field"><label for="origin">Bạn đến từ đâu? *</label><select id="origin" required><option value="">Chọn câu trả lời</option><option>Ninh Bình</option><option>Tỉnh, thành phố khác</option><option>Nước ngoài</option></select></div>
+    <div class="form-field"><label for="origin">Bạn đến từ đâu?</label><select id="origin"><option value="">Chọn câu trả lời</option><option>Ninh Bình</option><option>Tỉnh, thành phố khác</option><option>Nước ngoài</option></select></div>
     <div class="form-field"><label for="company">Bạn đi cùng ai?</label><select id="company"><option value="">Chọn câu trả lời</option><option>Một mình</option><option>Gia đình</option><option>Bạn bè</option><option>Đoàn trường học</option><option>Đoàn cơ quan, tổ chức</option></select></div>
     <div class="form-field"><label for="transport">Bạn di chuyển bằng gì?</label><select id="transport"><option value="">Chọn câu trả lời</option><option>Xe đạp</option><option>Xe máy</option><option>Ô tô</option><option>Khác</option></select></div>
     <div class="form-field"><label for="favorite">Trạm bạn thích nhất?</label><select id="favorite"><option value="">Chọn câu trả lời</option><option>Trạm 1</option><option>Trạm 2</option><option>Trạm 3</option><option>Trạm 4</option><option>Trạm 5</option></select></div>
@@ -768,14 +780,14 @@ const STATIONS = [
    {q:"Theo lời dẫn tại Trạm 4, thông tin nào đúng về Nhà thờ Giáo xứ Đền Thánh Thức Hóa?",a:["Xây dựng năm 1917, dài 72m, hai tháp chuông cao 33m, giao thoa Gothic phương Tây và văn hóa Á Đông","Xây dựng năm 1941, dài 72m, một tháp chuông cao 33m, là kiến trúc điển hình của phương Tây","Xây dựng năm 1971, dài 72m, hai tháp chuông cao 23m"],hint:"Hãy ngước nhìn lên: nhà thờ có mấy tháp chuông? Rồi nhớ lại năm xây dựng và chiều cao tháp trong lời dẫn nhé!",explain:"Thông tin thống nhất của dự án: Nhà thờ Giáo xứ Đền Thánh Thức Hóa xây dựng từ năm 1917, dài 72m, có hai tháp chuông cao 33m, hòa quyện Gothic phương Tây và nét văn hóa Á Đông."},
    {q:"Khi tham quan và chụp ảnh lưu niệm tại Nhà thờ Giáo xứ Đền Thánh Thức Hóa, du khách cần lưu ý điều gì?",a:["Ăn mặc lịch sự, giữ trật tự; không đi lại, chụp ảnh gây ảnh hưởng khi đang có thánh lễ; giữ gìn vệ sinh chung","Được vào mọi khu vực và chụp ảnh cả trong giờ lễ vì đây là điểm du lịch","Mặc trang phục đi biển cho tiện vì nhà thờ gần khu du lịch biển"],hint:"Nhà thờ là nơi sinh hoạt tôn giáo của bà con giáo dân – hãy chọn cách ứng xử thể hiện sự tôn trọng nhé!",explain:"Thẻ lời nhắn mong du khách có những phút giây bình yên, trang trọng, giữ gìn vệ sinh và nếp sống văn minh. Nhà thờ trước hết là nơi sinh hoạt tôn giáo của giáo dân, nên cần trang phục kín đáo và tôn trọng giờ lễ."}
   ],
-  done:"Chúc mừng! Bạn đã nhận DẤU 4/5. Rời Nhà thờ Giáo xứ Đền Thánh Thức Hóa, bạn đi tới thôn Bình Di để đến điểm cuối hành trình – Trạm 5: Bảo tàng Đồng Quê. Quãng đường khoảng hơn 1 km, khoảng 3–5 phút xe máy."
+  done:"Chúc mừng! Bạn đã nhận DẤU 4/5. Rời Nhà thờ Giáo xứ Đền Thánh Thức Hóa, bạn đi tới thôn Bỉnh Di để đến điểm cuối hành trình – Trạm 5: Bảo tàng Đồng Quê. Quãng đường khoảng hơn 1 km, khoảng 3–5 phút xe máy."
  },
  {
-  id:5,name:"Bảo tàng Đồng Quê",short:"Hồn quê & Sản phẩm OCOP",place:"Bình Di",
+  id:5,name:"Bảo tàng Đồng Quê",short:"Hồn quê & Sản phẩm OCOP",place:"Bỉnh Di",
   image:5,video:5,
   directionsUrl:"https://www.google.com/maps/search/?api=1&query=Bảo+tàng+Đồng+Quê+Giao+Thủy+Ninh+Bình",
   messageTitle:"Hồn quê & Sản phẩm OCOP Bảo tàng Đồng Quê",
-  message:"Bảo tàng Đồng Quê tại thôn Bình Di không chỉ là nơi gìn giữ những nếp nhà xưa và kỷ vật mộc mạc của làng quê đồng bằng Bắc Bộ, mà còn lưu giữ và giới thiệu những sản phẩm đặc trưng, trong đó có sản phẩm đạt chuẩn OCOP, kết tinh từ nghề truyền thống lâu đời của địa phương. Ghé thăm bảo tàng, mời du khách thưởng thức không gian ký ức bình yên và chọn mua các sản phẩm mang đậm hồn quê để làm quà tặng người thân.",
+  message:"Bảo tàng Đồng Quê tại thôn Bỉnh Di không chỉ là nơi gìn giữ những nếp nhà xưa và kỷ vật mộc mạc của làng quê đồng bằng Bắc Bộ, mà còn lưu giữ và giới thiệu những sản phẩm đặc trưng, trong đó có sản phẩm đạt chuẩn OCOP, kết tinh từ nghề truyền thống lâu đời của địa phương. Ghé thăm bảo tàng, mời du khách thưởng thức không gian ký ức bình yên và chọn mua các sản phẩm mang đậm hồn quê để làm quà tặng người thân.",
   questions:[
    {q:"Theo lời dẫn tại Trạm 5, du khách được khám phá những gì tại Bảo tàng Đồng Quê?",a:["Nếp nhà xưa, hiện vật truyền thống lưu giữ ký ức làng quê Việt và các sản phẩm OCOP đặc trưng của bảo tàng","Hiện vật, vũ khí và tư liệu về các cuộc kháng chiến của địa phương","Mô hình tàu đánh cá hiện đại và bể thủy cung sinh vật biển"],hint:"Hãy nhìn quanh không gian trưng bày: ngôi nhà, đồ vật này kể câu chuyện về điều gì?",explain:"Lời dẫn cho biết du khách được ngắm nhìn nếp nhà xưa và hiện vật truyền thống, đồng thời khám phá các sản phẩm OCOP đặc trưng mang đậm dấu ấn của bảo tàng. Đây là bảo tàng về đời sống làng quê, không phải bảo tàng chiến tranh hay thủy cung."},
    {q:"Để lan tỏa thông điệp “Giao Ninh – Nơi biển gọi bình yên” sau chuyến đi, hành động nào phù hợp nhất?",a:["Giữ gìn vệ sinh biển và di tích, ủng hộ sản phẩm địa phương có nguồn gốc rõ ràng, chia sẻ hình ảnh đẹp về Giao Ninh","Mang theo nhiều túi ni-lông dùng một lần để đựng quà cho tiện","Chỉ cần chia sẻ hình ảnh, còn giữ vệ sinh là việc của Ban quản lý khu du lịch"],hint:"Hãy nhớ lời nhắn của bà con ở Trạm 1: cùng giữ gìn bãi biển sạch sẽ, không xả rác để biển mãi xanh.",explain:"Cả 5 trạm đều nhắn du khách giữ môi trường xanh – sạch và ủng hộ sản phẩm quê hương. Túi ni-lông dùng một lần gây rác thải biển; giữ gìn cảnh quan là trách nhiệm của mỗi du khách chứ không riêng ban quản lý."}
@@ -1018,9 +1030,7 @@ function setupSurvey(){
  }));
  document.getElementById("surveyForm").addEventListener("submit",e=>{
   e.preventDefault();
-  if(!selectedStars){document.getElementById("surveyStatus").textContent="Vui lòng chọn số sao đánh giá.";return}
-  const data={stars:selectedStars,origin:document.getElementById("origin").value,company:document.getElementById("company").value,transport:document.getElementById("transport").value,favorite:document.getElementById("favorite").value,recommend:document.getElementById("recommend").value,suggestion:document.getElementById("suggestion").value,createdAt:new Date().toISOString()};
-  if(!data.origin){document.getElementById("surveyStatus").textContent="Vui lòng chọn nơi bạn đến.";return}
+  const data={stars:selectedStars||null,origin:document.getElementById("origin").value,company:document.getElementById("company").value,transport:document.getElementById("transport").value,favorite:document.getElementById("favorite").value,recommend:document.getElementById("recommend").value,suggestion:document.getElementById("suggestion").value,createdAt:new Date().toISOString()};
   try{const arr=JSON.parse(localStorage.getItem(SURVEY_KEY)||"[]");arr.push(data);localStorage.setItem(SURVEY_KEY,JSON.stringify(arr));}
   catch(err){document.getElementById("surveyStatus").textContent="Không thể lưu khảo sát trên thiết bị này.";return}
   document.getElementById("surveyStatus").textContent="Cảm ơn bạn! Ý kiến đã được lưu trên thiết bị.";
@@ -1028,7 +1038,7 @@ function setupSurvey(){
  });
 }
 // Từ khóa/tọa độ hiển thị từng trạm trên bản đồ nhúng (có thể thay bằng tọa độ chính xác "vĩ độ,kinh độ").
-const MAP_QUERIES=["Bãi biển Giao Ninh, Ninh Bình","57 Hòa Bình, Lâm Quang, Giao Ninh, Ninh Bình","Đình Vuông, Giao Ninh, Ninh Bình","Nhà thờ Giáo xứ Đền Thánh Thức Hóa, Giao Ninh, Ninh Bình","Bảo tàng Đồng Quê, Bình Di, Giao Ninh, Ninh Bình"];
+const MAP_QUERIES=["Bãi biển Giao Ninh, Ninh Bình","57 Hòa Bình, Lâm Quang, Giao Ninh, Ninh Bình","Đình Vuông, Giao Ninh, Ninh Bình","Nhà thờ Giáo xứ Đền Thánh Thức Hóa, Giao Ninh, Ninh Bình","Bảo tàng Đồng Quê, Bỉnh Di, Giao Ninh, Ninh Bình"];
 function mapEmbed(q,z){return "https://maps.google.com/maps?q="+encodeURIComponent(q)+"&z="+(z||15)+"&hl=vi&output=embed"}
 function showOnMap(id){
  const frame=document.getElementById("myMap");
@@ -1189,6 +1199,34 @@ function bindDirectionLinks(){
  });
 }
 bindDirectionLinks();
+
+/* ===== Đếm khách tham gia / hoàn thành (bộ đếm ẩn danh, mỗi thiết bị tính 1 lần) ===== */
+const COUNTER_API="https://abacus.jasoncameron.dev",COUNTER_NS="giaoninh-trail-thcsgn",COUNTED_KEY="gnlt_counted_v1";
+function getCounted(){try{return JSON.parse(localStorage.getItem(COUNTED_KEY))||{}}catch(e){return {}}}
+function setCounted(o){try{localStorage.setItem(COUNTED_KEY,JSON.stringify(o))}catch(e){}}
+function showStat(id,v){const el=document.getElementById(id);if(el&&Number.isFinite(v))el.textContent=v.toLocaleString("vi-VN")}
+async function counterCall(kind,key){
+ const r=await fetch(`${COUNTER_API}/${kind}/${COUNTER_NS}/${key}`,{cache:"no-store"});
+ if(r.status===404)return 0;
+ if(!r.ok)throw new Error(r.status);
+ const j=await r.json();return Number(j.value)||0;
+}
+let counterBusy=false;
+async function syncCounters(){
+ if(counterBusy)return;counterBusy=true;
+ try{
+  const c=getCounted();
+  if(state.unlocked.length>0&&!c.join){showStat("statJoin",await counterCall("hit","thamgia"));c.join=1;setCounted(c)}
+  if(state.stamps.length===5&&!c.done){showStat("statDone",await counterCall("hit","hoanthanh"));c.done=1;setCounted(c)}
+ }catch(e){}
+ finally{counterBusy=false}
+}
+async function loadStats(){
+ try{const [a,b]=await Promise.all([counterCall("get","thamgia"),counterCall("get","hoanthanh")]);showStat("statJoin",a);showStat("statDone",b)}
+ catch(e){const t=document.getElementById("trailStats");if(t)t.hidden=true}
+}
+{const _save=saveState;saveState=function(){const r=_save.apply(this,arguments);syncCounters();return r}}
+syncCounters().then(loadStats);
 </script>
 </body>
 </html>
