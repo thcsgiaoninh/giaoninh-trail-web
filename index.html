@@ -236,6 +236,11 @@ p{margin:0 0 12px}
 input,textarea,select{width:100%;min-height:48px;border:2px solid #A9B8B6;border-radius:10px;background:#fff;padding:10px 13px;font-size:16px}
 input:focus,textarea:focus,select:focus{border-color:var(--ocean);outline:3px solid #1B7C8C40;outline-offset:0}
 .feedback{font-size:15px;font-weight:600;margin-top:9px}.feedback:empty{margin:0}.feedback.error{color:var(--bad)}.feedback.success{color:var(--good)}
+.unlock.has-spot{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.unlock.has-spot .input-row{grid-template-columns:minmax(0,1fr)}
+.spot{margin:0}.spot button{position:relative;display:block;width:100%;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--ocean);cursor:zoom-in}.spot img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.ring{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:4px solid var(--gold);box-shadow:0 0 0 3px #0A3547,inset 0 0 0 2px #0A3547;pointer-events:none}
+.spot figcaption{font-size:14.5px;line-height:1.45;color:var(--muted);margin-top:8px}.spot figcaption b{display:block;color:var(--coral2)}
+.mc-body{display:grid;grid-template-columns:minmax(0,1fr) 148px;gap:16px;align-items:center}.gate{padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--ocean);aspect-ratio:4/3;cursor:zoom-in;margin-top:10px}.gate img{width:100%;height:100%;object-fit:cover}
 .message{background:var(--paper);border:1px solid var(--edge);border-radius:14px;padding:20px 22px;margin-bottom:16px}
 .message b{display:block;font:700 21px/1.25 var(--display);color:var(--ocean);margin-bottom:8px}
 .station-video,.station-photo{border-radius:14px;overflow:hidden;background:var(--ocean);color:#fff;margin-bottom:16px}
@@ -384,6 +389,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--ocean);outline:3px so
  .station-title{margin:14px 0}.station-title h2{font-size:27px}.station-title p{font-size:15px;margin-top:5px}
  .steps{margin-bottom:22px}.work{gap:26px}.part{font-size:23px!important;margin-bottom:10px!important}
  .finish{grid-template-columns:84px 1fr;text-align:left;gap:14px;padding:18px}.finish .medal{width:80px;height:80px;align-self:start}.finish .medal svg{width:38px;height:38px}.finish .medal .lock{width:26px;height:26px}.finish h3{font-size:21px}.finish .map-actions{justify-content:flex-start}
+ .unlock.has-spot{grid-template-columns:minmax(0,1fr);gap:14px}.mc-body{grid-template-columns:minmax(0,1fr) 112px;gap:12px}
  .shut{min-height:76px;padding:14px;justify-content:flex-start}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -484,11 +490,11 @@ input:focus,textarea:focus,select:focus{border-color:var(--ocean);outline:3px so
     <iframe class="map-frame hidden" id="myMap" referrerpolicy="no-referrer-when-downgrade" title="Bản đồ hành trình Giao Ninh" loading="lazy" allowfullscreen></iframe>
    </div>
    <div class="grid" style="gap:12px">
-    <div class="card" id="mapcard-1"><div class="mc-top"><span class="pill">01 · Biển cả</span><span data-state="1"></span></div><h3>Trạm 1: Bãi biển và cảng cá Giao Ninh</h3><p class="small-muted">Nhịp thở trùng khơi – nơi những chuyến thuyền mủng mang hải sản tươi rói cập bến.</p><div class="map-actions"><a class="btn btn-primary btn-small" href="#station-1">Khám phá trạm này</a><button type="button" class="btn btn-outline btn-small" onclick="showOnMap(1)">Xem trên bản đồ</button><a class="btn btn-outline btn-small js-directions" data-station="1" href="#" target="_blank" rel="noopener noreferrer">Chỉ đường</a></div></div>
-    <div class="card" id="mapcard-2"><div class="mc-top"><span class="pill">02 · Làng nghề</span><span data-state="2"></span></div><h3>Trạm 2: Xưởng nước mắm truyền thống</h3><p class="small-muted">Số 57 Hòa Bình, Lâm Quang – câu chuyện nghề từ những giọt mắm.</p><div class="map-actions"><a class="btn btn-primary btn-small" href="#station-2">Khám phá trạm này</a><button type="button" class="btn btn-outline btn-small" onclick="showOnMap(2)">Xem trên bản đồ</button><a class="btn btn-outline btn-small js-directions" data-station="2" href="#" target="_blank" rel="noopener noreferrer">Chỉ đường</a></div></div>
-    <div class="card" id="mapcard-3"><div class="mc-top"><span class="pill">03 · Di sản</span><span data-state="3"></span></div><h3>Trạm 3: Di tích lịch sử - văn hóa Đình Vuông và Chùa Bảo Hoa</h3><p class="small-muted">Hồng Phong – dấu ấn đình làng và cổ tự Bảo Hoa.</p><div class="map-actions"><a class="btn btn-primary btn-small" href="#station-3">Khám phá trạm này</a><button type="button" class="btn btn-outline btn-small" onclick="showOnMap(3)">Xem trên bản đồ</button><a class="btn btn-outline btn-small js-directions" data-station="3" href="#" target="_blank" rel="noopener noreferrer">Chỉ đường</a></div></div>
-    <div class="card" id="mapcard-4"><div class="mc-top"><span class="pill">04 · Kiến trúc</span><span data-state="4"></span></div><h3>Trạm 4: Nhà thờ Giáo xứ Đền Thánh Thức Hóa</h3><p class="small-muted">Thức Hóa – công trình kiến trúc giao thoa Đông và Tây.</p><div class="map-actions"><a class="btn btn-primary btn-small" href="#station-4">Khám phá trạm này</a><button type="button" class="btn btn-outline btn-small" onclick="showOnMap(4)">Xem trên bản đồ</button><a class="btn btn-outline btn-small js-directions" data-station="4" href="#" target="_blank" rel="noopener noreferrer">Chỉ đường</a></div></div>
-    <div class="card" id="mapcard-5"><div class="mc-top"><span class="pill">05 · Ký ức làng quê</span><span data-state="5"></span></div><h3>Trạm 5: Bảo tàng Đồng Quê</h3><p class="small-muted">Bỉnh Di – không gian lưu giữ nếp nhà xưa và sản phẩm quê hương.</p><div class="map-actions"><a class="btn btn-primary btn-small" href="#station-5">Khám phá trạm này</a><button type="button" class="btn btn-outline btn-small" onclick="showOnMap(5)">Xem trên bản đồ</button><a class="btn btn-outline btn-small js-directions" data-station="5" href="#" target="_blank" rel="noopener noreferrer">Chỉ đường</a></div></div>
+    <div class="card" id="mapcard-1"><div class="mc-top"><span class="pill">01 · Biển cả</span><span data-state="1"></span></div><div class="mc-body"><div><h3>Trạm 1: Bãi biển và cảng cá Giao Ninh</h3><p class="small-muted">Nhịp thở trùng khơi – nơi những chuyến thuyền mủng mang hải sản tươi rói cập bến.</p></div><button type="button" class="gate" data-gate="1" aria-label="Xem ảnh cổng vào Trạm 1"></button></div><div class="map-actions"><a class="btn btn-primary btn-small" href="#station-1">Khám phá trạm này</a><button type="button" class="btn btn-outline btn-small" onclick="showOnMap(1)">Xem trên bản đồ</button><a class="btn btn-outline btn-small js-directions" data-station="1" href="#" target="_blank" rel="noopener noreferrer">Chỉ đường</a></div></div>
+    <div class="card" id="mapcard-2"><div class="mc-top"><span class="pill">02 · Làng nghề</span><span data-state="2"></span></div><div class="mc-body"><div><h3>Trạm 2: Xưởng nước mắm truyền thống</h3><p class="small-muted">Số 57 Hòa Bình, Lâm Quang – câu chuyện nghề từ những giọt mắm.</p></div><button type="button" class="gate" data-gate="2" aria-label="Xem ảnh cổng vào Trạm 2"></button></div><div class="map-actions"><a class="btn btn-primary btn-small" href="#station-2">Khám phá trạm này</a><button type="button" class="btn btn-outline btn-small" onclick="showOnMap(2)">Xem trên bản đồ</button><a class="btn btn-outline btn-small js-directions" data-station="2" href="#" target="_blank" rel="noopener noreferrer">Chỉ đường</a></div></div>
+    <div class="card" id="mapcard-3"><div class="mc-top"><span class="pill">03 · Di sản</span><span data-state="3"></span></div><div class="mc-body"><div><h3>Trạm 3: Di tích lịch sử - văn hóa Đình Vuông và Chùa Bảo Hoa</h3><p class="small-muted">Hồng Phong – dấu ấn đình làng và cổ tự Bảo Hoa.</p></div><button type="button" class="gate" data-gate="3" aria-label="Xem ảnh cổng vào Trạm 3"></button></div><div class="map-actions"><a class="btn btn-primary btn-small" href="#station-3">Khám phá trạm này</a><button type="button" class="btn btn-outline btn-small" onclick="showOnMap(3)">Xem trên bản đồ</button><a class="btn btn-outline btn-small js-directions" data-station="3" href="#" target="_blank" rel="noopener noreferrer">Chỉ đường</a></div></div>
+    <div class="card" id="mapcard-4"><div class="mc-top"><span class="pill">04 · Kiến trúc</span><span data-state="4"></span></div><div class="mc-body"><div><h3>Trạm 4: Nhà thờ Giáo xứ Đền Thánh Thức Hóa</h3><p class="small-muted">Thức Hóa – công trình kiến trúc giao thoa Đông và Tây.</p></div><button type="button" class="gate" data-gate="4" aria-label="Xem ảnh cổng vào Trạm 4"></button></div><div class="map-actions"><a class="btn btn-primary btn-small" href="#station-4">Khám phá trạm này</a><button type="button" class="btn btn-outline btn-small" onclick="showOnMap(4)">Xem trên bản đồ</button><a class="btn btn-outline btn-small js-directions" data-station="4" href="#" target="_blank" rel="noopener noreferrer">Chỉ đường</a></div></div>
+    <div class="card" id="mapcard-5"><div class="mc-top"><span class="pill">05 · Ký ức làng quê</span><span data-state="5"></span></div><div class="mc-body"><div><h3>Trạm 5: Bảo tàng Đồng Quê</h3><p class="small-muted">Bỉnh Di – không gian lưu giữ nếp nhà xưa và sản phẩm quê hương.</p></div><button type="button" class="gate" data-gate="5" aria-label="Xem ảnh cổng vào Trạm 5"></button></div><div class="map-actions"><a class="btn btn-primary btn-small" href="#station-5">Khám phá trạm này</a><button type="button" class="btn btn-outline btn-small" onclick="showOnMap(5)">Xem trên bản đồ</button><a class="btn btn-outline btn-small js-directions" data-station="5" href="#" target="_blank" rel="noopener noreferrer">Chỉ đường</a></div></div>
    </div>
   </div>
   <p class="map-hint" id="mapHint"></p>
@@ -551,7 +557,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--ocean);outline:3px so
    <div class="partner-info">
     <span class="pill">🐟 Đối tác OCOP · Trạm 2</span>
     <h3>Nước mắm truyền thống Quất Lâm</h3>
-    <p class="small-muted">Hộ kinh doanh Nguyễn Văn Hoan – nước mắm ủ chượp trong chum, phơi nắng tự nhiên theo cách làm truyền thống của làng biển Giao Ninh. Sản phẩm mang nhãn OCOP.</p>
+    <p class="small-muted">Hộ kinh doanh Nguyễn Sơn Thành – nước mắm ủ chượp trong chum, phơi nắng tự nhiên theo cách làm truyền thống của làng biển Giao Ninh. Sản phẩm mang nhãn OCOP.</p>
     <ul class="partner-facts">
      <li><b>📍 Địa chỉ:</b> Số 57 đường Hòa Bình, xã Giao Ninh, tỉnh Ninh Bình</li>
      <li><b>📞 Điện thoại:</b> <a href="tel:0989001352">0989 001 352</a></li>
@@ -756,6 +762,26 @@ const STATIONS = [
 const STORAGE_KEY="gnlt_passport_v1";
 const SURVEY_KEY="gnlt_survey_v1";
 
+/* Nhận hộ chiếu chuyển từ link thử nghiệm cũ (giaoninh-trail-beta), chỉ nhận một lần trên mỗi máy */
+(function(){
+ const m=location.hash.match(/^#chuyen=([A-Za-z0-9_-]+)(?:&den=([a-z0-9-]*))?$/);if(!m)return;
+ history.replaceState(null,"",location.pathname+location.search+(m[2]?"#"+m[2]:""));
+ try{
+  if(localStorage.getItem("gnlt_moved_v1"))return;
+  const d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))));
+  const get=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}},put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+  const ids=a=>(Array.isArray(a)?a:[]).filter(n=>Number.isInteger(n)&&n>=1&&n<=5),uni=(a,b)=>[...new Set([...ids(a),...ids(b)])];
+  const p=d.p||{},o=get(STORAGE_KEY),ans={};
+  for(let i=1;i<=5;i++){const a=(p.answers||{})[i]||[],b=(o.answers||{})[i]||[];if(a[0]||a[1]||b[0]||b[1])ans[i]=[!!(a[0]||b[0]),!!(a[1]||b[1])]}
+  put(STORAGE_KEY,{stamps:uni(o.stamps,p.stamps),unlocked:uni(o.unlocked,p.unlocked),answers:ans,nickname:String(o.nickname||p.nickname||"").slice(0,32)});
+  const x=d.x||{},y=get("gnlt_explorer_v1"),t=(a,b)=>{const v=[a,b].filter(n=>Number.isFinite(n)&&n>0);return v.length?Math.min(...v):undefined};
+  if(!ids(o.unlocked).length&&/^GN-[A-Z0-9]{6}$/.test(x.code||""))y.code=x.code;
+  y.start=t(x.start,y.start);y.done=t(x.done,y.done);if(!y.mode&&x.mode==="explore")y.mode=x.mode;
+  put("gnlt_explorer_v1",y);
+  const c=d.c||{},k=get("gnlt_counted_v1");if(c.join)k.join=1;if(c.done)k.done=1;put("gnlt_counted_v1",k);
+  localStorage.setItem("gnlt_moved_v1","1");
+ }catch(e){}
+})();
 const state=loadState();
 function loadState(){
  try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||{stamps:[],unlocked:[],answers:{},nickname:""}}
@@ -843,6 +869,16 @@ const THEMES=["Biển cả","Làng nghề","Di sản","Kiến trúc","Ký ức l
 const TOPICS=["Khám phá vẻ đẹp biển quê hương","Bí mật giọt mắm quê hương","Dấu ấn thời gian – Hồn quê di sản","Dấu ấn kiến trúc – Niềm tin và văn hóa","Chạm vào ký ức – Trở về nguồn cội"];
 const PIN_NAMES=["Bãi biển và cảng cá","Xưởng nước mắm","Đình Vuông – Chùa Bảo Hoa","Nhà thờ Thức Hóa","Bảo tàng Đồng Quê"];
 const BADGES=["Người khám phá biển","Người tìm hiểu làng nghề","Người khám phá di sản","Người khám phá kiến trúc","Người lưu giữ ký ức quê hương"];
+/* Ảnh vị trí biển QR tại trạm: x, y = tâm biển, w = độ rộng vòng khoanh (tính theo % ảnh). Mã QR trong ảnh đã được làm mờ. */
+const QR_SPOTS={
+ 2:{img:"bienqr/tram-2.jpg",x:15.8,y:56.7,w:12,text:"Trên trụ cổng bên trái, dưới bảng “Cơ sở sản xuất mắm sạch”"},
+ 3:{img:"bienqr/tram-3.jpg",x:14.5,y:53.8,w:12,text:"Trên tường bên trái cổng đình, cạnh ô hoa văn vàng"},
+ 4:{img:"bienqr/tram-4.jpg",x:34.6,y:57.6,w:24,text:"Trên trụ cổng màu vàng, bên trái lối vào nhà thờ"},
+ 5:{img:"bienqr/tram-5.jpg",x:85.9,y:27.4,w:18,text:"Trên trụ bên phải cổng, phía trên biển “Nơi gửi xe”"}
+};
+function openPhoto(src,cap){document.getElementById("lightboxImage").src=src;document.getElementById("lightboxCaption").textContent=cap;document.getElementById("lightbox").classList.add("show")}
+function openSpot(id){const q=QR_SPOTS[id];if(q)openPhoto(q.img,"Biển QR Trạm "+id+": "+q.text);else openPhoto(CONFIG.images[STATIONS[id-1].image].src,CONFIG.images[STATIONS[id-1].image].title)}
+document.querySelectorAll("[data-gate]").forEach(b=>{const id=+b.dataset.gate,q=QR_SPOTS[id];b.innerHTML=`<img src="${q?q.img:CONFIG.images[STATIONS[id-1].image].src}" alt="Cổng vào Trạm ${id}: ${esc(STATIONS[id-1].name)}" loading="lazy">`;b.addEventListener("click",()=>openSpot(id))});
 const FINAL_BADGE="Nhà thám hiểm Giao Ninh";
 /* Thông tin bổ sung lưu ở khóa riêng, không đụng tới dữ liệu hộ chiếu cũ */
 const META_KEY="gnlt_explorer_v1";
@@ -945,8 +981,8 @@ function stationHTML(s){
  const lock=t=>`<div class="shut"><i class="fa-solid fa-lock"></i>${t} sẽ mở sau khi bạn mở khóa trạm.</div>`;
  const head=(n,t)=>`<h3 class="part"><span>${n}</span>${t}</h3>`;
  const access=`<div class="access-box ${v?"ok":""}" id="access-${id}"><h4>${QR_FIRST?"Mật mã Trạm "+id:"Xác nhận đã đến nơi"}<small>${v?(QR_FIRST?"✓ Đã mở khóa":"✓ Đã xác nhận"):"Tại địa điểm"}</small></h4>
-   ${v?`<p style="margin-bottom:0">${QR_FIRST?"Bạn đã mở khóa":"Bạn đã xác nhận có mặt tại"} Trạm ${id}.${done?"":" Hoàn thành hai thử thách để nhận dấu."}</p>`:`<label for="code-${id}">Nhập mật mã in trên biển QR của Trạm ${id}, hoặc bấm Quét QR.</label>
-   <div class="input-row"><input id="code-${id}" type="text" autocomplete="off" placeholder="Mật mã tại trạm" aria-label="Mật mã trạm ${id}"><button type="button" class="btn btn-dark" onclick="unlockStation(${id})">${QR_FIRST?"Mở khóa trạm":"Xác nhận"}</button><button type="button" class="btn btn-scan" onclick="openQrScanner(${id})" aria-label="Quét mã QR bằng camera cho Trạm ${id}"><i class="fa-solid fa-qrcode"></i>Quét QR</button></div>`}
+   ${v?`<p style="margin-bottom:0">${QR_FIRST?"Bạn đã mở khóa":"Bạn đã xác nhận có mặt tại"} Trạm ${id}.${done?"":" Hoàn thành hai thử thách để nhận dấu."}</p>`:`<div class="unlock ${QR_SPOTS[id]?"has-spot":""}">${QR_SPOTS[id]?`<figure class="spot"><button type="button" onclick="openSpot(${id})" aria-label="Phóng to ảnh vị trí biển QR Trạm ${id}"><img src="${QR_SPOTS[id].img}" alt="Vị trí biển QR tại Trạm ${id}" loading="lazy" width="640" height="480"><span class="ring" style="left:${QR_SPOTS[id].x}%;top:${QR_SPOTS[id].y}%;width:${QR_SPOTS[id].w}%"></span></button><figcaption><b>Biển QR ở đây</b>${QR_SPOTS[id].text}</figcaption></figure>`:""}<div><label for="code-${id}">Nhập mật mã in trên biển QR của Trạm ${id}, hoặc bấm Quét QR.</label>
+   <div class="input-row"><input id="code-${id}" type="text" autocomplete="off" placeholder="Mật mã tại trạm" aria-label="Mật mã trạm ${id}"><button type="button" class="btn btn-dark" onclick="unlockStation(${id})">${QR_FIRST?"Mở khóa trạm":"Xác nhận"}</button><button type="button" class="btn btn-scan" onclick="openQrScanner(${id})" aria-label="Quét mã QR bằng camera cho Trạm ${id}"><i class="fa-solid fa-qrcode"></i>Quét QR</button></div></div></div>`}
    <div class="feedback" id="code-feedback-${id}" aria-live="polite"></div></div>`;
  const quizzes=s.questions.map((q,qi)=>quizMarkup(s,qi,q)).join("");
  return `<article class="station-detail" id="station-${id}">
@@ -1308,8 +1344,14 @@ const COUNTER_API="https://abacus.jasoncameron.dev",COUNTER_NS="giaoninh-trail-t
 function getCounted(){try{return JSON.parse(localStorage.getItem(COUNTED_KEY))||{}}catch(e){return {}}}
 function setCounted(o){try{localStorage.setItem(COUNTED_KEY,JSON.stringify(o))}catch(e){}}
 function showStat(id,v){if(Number.isFinite(v))document.querySelectorAll("#"+id+",[data-stat="+id+"]").forEach(el=>el.textContent=v.toLocaleString("vi-VN"))}
-async function counterCall(kind,key){
- const r=await fetch(`${COUNTER_API}/${kind}/${COUNTER_NS}/${key}`,{cache:"no-store"});
+/* Lượt đã ghi ở link thử nghiệm cũ, cộng chung vào số hiển thị */
+const OLD_NS="giaoninh-trail-beta-thu",OLD_MIN={thamgia:85,hoanthanh:53};
+async function totalOf(key){
+ const [a,b]=await Promise.all([counterCall("get",key),counterCall("get",key,OLD_NS).catch(()=>0)]);
+ return a+Math.max(b,OLD_MIN[key]);
+}
+async function counterCall(kind,key,ns=COUNTER_NS){
+ const r=await fetch(`${COUNTER_API}/${kind}/${ns}/${key}`,{cache:"no-store"});
  if(r.status===404)return 0;
  if(!r.ok)throw new Error(r.status);
  const j=await r.json();return Number(j.value)||0;
@@ -1319,13 +1361,13 @@ async function syncCounters(){
  if(counterBusy)return;counterBusy=true;
  try{
   const c=getCounted();
-  if(state.unlocked.length>0&&!c.join){showStat("statJoin",await counterCall("hit","thamgia"));c.join=1;setCounted(c)}
-  if(state.stamps.length===5&&!c.done){showStat("statDone",await counterCall("hit","hoanthanh"));c.done=1;setCounted(c)}
+  if(state.unlocked.length>0&&!c.join){await counterCall("hit","thamgia");c.join=1;setCounted(c);loadStats()}
+  if(state.stamps.length===5&&!c.done){await counterCall("hit","hoanthanh");c.done=1;setCounted(c);loadStats()}
  }catch(e){}
  finally{counterBusy=false}
 }
 async function loadStats(){
- try{const [a,b]=await Promise.all([counterCall("get","thamgia"),counterCall("get","hoanthanh")]);showStat("statJoin",a);showStat("statDone",b)}
+ try{const [a,b]=await Promise.all([totalOf("thamgia"),totalOf("hoanthanh")]);showStat("statJoin",a);showStat("statDone",b)}
  catch(e){["trailStats","footStats"].forEach(k=>{const t=document.getElementById(k);if(t)t.hidden=true})}
 }
 {const _save=saveState;saveState=function(){const r=_save.apply(this,arguments);syncCounters();return r}}
